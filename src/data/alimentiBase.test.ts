@@ -52,6 +52,7 @@ describe('ALIMENTI_BASE (tabelle CREA)', () => {
       categoria: 'Cereali e derivati',
       valori: { kcal: 353, carboidrati: 69.3, proteine: 14.6, grassi: 2.4, fibre: 6.5 },
       porzione: 80,
+      ordineComune: expect.any(Number),
     });
   });
 

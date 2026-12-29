@@ -47,6 +47,8 @@ export interface AlimentoBase {
   valori: ValoriNutrizionali;
   /** porzione standard CREA in grammi, se indicata */
   porzione?: number;
+  /** posizione tra gli alimenti di uso comune, solo per ordinare la ricerca */
+  ordineComune?: number;
 }
 
 /** Alimento creato dall'utente e salvato sul dispositivo. */
