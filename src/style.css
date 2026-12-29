@@ -53,10 +53,6 @@ body {
   background: var(--sfondo);
 }
 
-body.senza-scorrimento {
-  overflow: hidden;
-}
-
 h1 {
   font-size: 1.35rem;
   margin: 0 0 0.75rem;
@@ -411,8 +407,15 @@ select {
   cursor: pointer;
 }
 
-.riga:hover {
-  background: color-mix(in srgb, var(--verde) 6%, transparent);
+/* Solo con il mouse: sul touch l'evidenziazione resterebbe dopo il tocco */
+@media (hover: hover) {
+  .riga:hover {
+    background: color-mix(in srgb, var(--verde) 6%, transparent);
+  }
+}
+
+.riga:active {
+  background: color-mix(in srgb, var(--verde) 14%, transparent);
 }
 
 .riga-nome {
@@ -515,6 +518,14 @@ legend {
   flex: 1;
 }
 
+/* Restano visibili in fondo alla finestra anche con la tastiera aperta */
+.azioni.fisse {
+  position: sticky;
+  bottom: -1rem;
+  padding: 0.6rem 0;
+  background: var(--superficie);
+}
+
 .scelto {
   margin: 0;
 }
@@ -569,33 +580,37 @@ legend {
 }
 
 /* Dialoghi */
-.dialogo-sfondo {
-  position: fixed;
-  inset: 0;
-  background: rgb(0 0 0 / 0.45);
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  z-index: 20;
-}
-
 .dialogo {
+  position: fixed;
+  inset: auto 0 0;
   width: 100%;
   max-width: 40rem;
   max-height: 92dvh;
+  margin: 0 auto;
+  padding: 0;
+  border: 0;
+  background: var(--superficie);
+  color: var(--testo);
+  border-radius: var(--raggio) var(--raggio) 0 0;
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.dialogo[open] {
   display: flex;
   flex-direction: column;
-  background: var(--superficie);
-  border-radius: var(--raggio) var(--raggio) 0 0;
-  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.dialogo::backdrop {
+  background: rgb(0 0 0 / 0.45);
+  overflow: hidden;
+  overscroll-behavior: contain;
 }
 
 @media (min-width: 40rem) {
-  .dialogo-sfondo {
-    align-items: center;
-  }
-
   .dialogo {
+    inset: 0;
+    margin: auto;
     border-radius: var(--raggio);
   }
 }
@@ -606,6 +621,11 @@ legend {
   justify-content: space-between;
   padding: 0.75rem 1rem;
   border-bottom: 1px solid var(--bordo);
+}
+
+.dialogo-testata h1 {
+  font-size: 1.05rem;
+  margin: 0;
 }
 
 .dialogo-chiudi {
@@ -621,6 +641,48 @@ legend {
 .dialogo-corpo {
   padding: 1rem;
   overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.dialogo-corpo:last-child {
+  padding-bottom: calc(1rem + env(safe-area-inset-bottom));
+}
+
+/* I pulsanti sono più alti delle due righe di testo: l'elenco non si sposta quando compare l'esito */
+.dialogo-piede {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  line-height: 1.3;
+  padding: 0.6rem 1rem calc(0.6rem + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--bordo);
+}
+
+.dialogo-piede button {
+  flex: none;
+}
+
+.esito {
+  flex: 1;
+  min-width: 0;
+}
+
+.esito p {
+  margin: 0;
+}
+
+.esito-testo {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--verde);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.esito-totale {
+  font-size: 0.85rem;
+  color: var(--testo-tenue);
 }
 
 .dialogo-corpo > .pulsante-secondario,
@@ -680,7 +742,7 @@ legend {
   cursor: default;
 }
 
-.riga.statica:hover {
+.riga.statica:is(:hover, :active) {
   background: none;
 }
 

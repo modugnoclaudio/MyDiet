@@ -141,11 +141,9 @@ export function Diario({ data, oggi, onCambiaData }: Props) {
         <AggiungiVoce
           data={data}
           pasto={aggiungiA}
+          voci={voci ?? []}
           onChiudi={chiudiAggiungi}
-          onAggiunta={() => {
-            setAggiungiA(null);
-            void carica();
-          }}
+          onCambiate={() => void carica()}
         />
       )}
       {daSalvare && (

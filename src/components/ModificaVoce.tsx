@@ -98,7 +98,7 @@ export function ModificaVoce({ voce, onChiudi, onModificata }: Props) {
           </div>
         )}
         <Errori errori={errori} />
-        <div class="azioni">
+        <div class="azioni fisse">
           <button type="button" class="pulsante-pericolo" onClick={() => void elimina()}>
             Elimina
           </button>

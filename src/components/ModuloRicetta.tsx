@@ -11,6 +11,7 @@ import { elencaAlimentiPersonali, salvaRicetta } from '../db/alimenti';
 import { AlimentoDuplicatoError, DatiNonValidiError } from '../db/errori';
 import { leggiUnitaPersonali } from '../db/unita';
 import { CampoQuantita } from './CampoQuantita';
+import { PassoDialogo } from './Dialogo';
 import { Errori } from './Errori';
 import { Nutrienti } from './Nutrienti';
 import { SceltaAlimento } from './SceltaAlimento';
@@ -83,6 +84,11 @@ export function ModuloRicetta({ iniziale, onSalvato, onAnnulla }: Props) {
     });
   }
 
+  function chiudiQuantita() {
+    setInModifica(null);
+    setErrori([]);
+  }
+
   function confermaIngrediente(evento: Event) {
     evento.preventDefault();
     if (!inModifica) return;
@@ -101,8 +107,7 @@ export function ModuloRicetta({ iniziale, onSalvato, onAnnulla }: Props) {
         ? [...ingredienti, elemento]
         : ingredienti.map((ingrediente, i) => (i === inModifica.indice ? elemento : ingrediente)),
     );
-    setInModifica(null);
-    setErrori([]);
+    chiudiQuantita();
   }
 
   async function salva(evento: Event) {
@@ -121,12 +126,14 @@ export function ModuloRicetta({ iniziale, onSalvato, onAnnulla }: Props) {
 
   if (scelta) {
     return (
-      <SceltaAlimento
-        personali={personali}
-        escludi={iniziale?.id}
-        onScegli={(alimento) => void apriQuantita(creaElemento(alimento, 0).alimento, alimento)}
-        onAnnulla={() => setScelta(false)}
-      />
+      <PassoDialogo key="scelta" onIndietro={() => setScelta(false)}>
+        <SceltaAlimento
+          personali={personali}
+          escludi={iniziale?.id}
+          onScegli={(alimento) => void apriQuantita(creaElemento(alimento, 0).alimento, alimento)}
+          onAnnulla={() => setScelta(false)}
+        />
+      </PassoDialogo>
     );
   }
 
@@ -134,42 +141,41 @@ export function ModuloRicetta({ iniziale, onSalvato, onAnnulla }: Props) {
     const letta = leggiQuantita(inModifica.quantita, inModifica.unita);
     const kcal = letta.errori ? undefined : valoriVoce({ grammi: letta.grammi, alimento: inModifica.alimento }).kcal;
     return (
-      <form class="modulo" onSubmit={confermaIngrediente} noValidate>
-        <p class="scelto">
-          <strong>{nomeCompleto(inModifica.alimento)}</strong>
-          <br />
-          <span class="nota">{formattaNumero(inModifica.alimento.valori.kcal)} kcal per 100 g</span>
-        </p>
-        <CampoQuantita
-          quantita={inModifica.quantita}
-          unita={inModifica.unita}
-          opzioni={inModifica.opzioni}
-          onQuantita={(quantita) => setInModifica({ ...inModifica, quantita })}
-          onUnita={(unita) => setInModifica({ ...inModifica, unita })}
-        />
-        {kcal !== undefined && (
-          <p class="anteprima">
-            <strong>{formattaNumero(kcal)} kcal</strong>
-            {!letta.errori && letta.misura && <span class="nota"> · {formattaNumero(letta.grammi, 1)} g</span>}
+      <PassoDialogo key="quantita" onIndietro={chiudiQuantita}>
+        <form class="modulo" onSubmit={confermaIngrediente} noValidate>
+          <p class="scelto">
+            <strong>{nomeCompleto(inModifica.alimento)}</strong>
+            <br />
+            <span class="nota">{formattaNumero(inModifica.alimento.valori.kcal)} kcal per 100 g</span>
           </p>
-        )}
-        <Errori errori={errori} />
-        <div class="azioni">
-          <button
-            type="button"
-            class="pulsante-secondario"
-            onClick={() => {
-              setInModifica(null);
-              setErrori([]);
-            }}
-          >
-            Indietro
-          </button>
-          <button type="submit" class="pulsante">
-            {inModifica.indice === undefined ? 'Aggiungi' : 'Conferma'}
-          </button>
-        </div>
-      </form>
+          <CampoQuantita
+            quantita={inModifica.quantita}
+            unita={inModifica.unita}
+            opzioni={inModifica.opzioni}
+            onQuantita={(quantita) => setInModifica({ ...inModifica, quantita })}
+            onUnita={(unita) => setInModifica({ ...inModifica, unita })}
+          />
+          {kcal !== undefined && (
+            <p class="anteprima">
+              <strong>{formattaNumero(kcal)} kcal</strong>
+              {!letta.errori && letta.misura && <span class="nota"> · {formattaNumero(letta.grammi, 1)} g</span>}
+            </p>
+          )}
+          <Errori errori={errori} />
+          <div class="azioni fisse">
+            <button
+              type="button"
+              class="pulsante-secondario"
+              onClick={chiudiQuantita}
+            >
+              Indietro
+            </button>
+            <button type="submit" class="pulsante">
+              {inModifica.indice === undefined ? 'Aggiungi' : 'Conferma'}
+            </button>
+          </div>
+        </form>
+      </PassoDialogo>
     );
   }
 
