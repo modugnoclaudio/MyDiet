@@ -287,24 +287,27 @@ select {
 }
 
 .riepilogo,
-.pasto {
+.pasti {
   background: var(--superficie);
   border: 1px solid var(--bordo);
   border-radius: var(--raggio);
   box-shadow: var(--ombra);
-  padding: 1rem;
-  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  margin-top: 0.75rem;
 }
 
-.kcal-totali {
-  margin: 0 0 0.5rem;
+.kcal-in-evidenza {
+  margin: 0 0 0.4rem;
   font-size: 1.1rem;
-  color: var(--testo-tenue);
+  line-height: 1.2;
 }
 
-.kcal-totali strong {
+.kcal-in-evidenza strong {
   font-size: 2.2rem;
-  color: var(--testo);
+}
+
+.superato .kcal-in-evidenza {
+  color: var(--rosso);
 }
 
 .barra {
@@ -335,22 +338,13 @@ select {
   color: var(--testo-tenue);
 }
 
-.superato .obiettivo-testo span:last-child {
-  color: var(--rosso);
-  font-weight: 600;
-}
-
+/* Una sola riga anche a 320 px; va a capo solo con i caratteri molto ingranditi */
 .nutrienti {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(5.5rem, 1fr));
-  gap: 0.5rem;
-  margin: 0.75rem 0 0;
-}
-
-.nutrienti div {
-  background: var(--sfondo);
-  border-radius: 8px;
-  padding: 0.4rem 0.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 0.75rem;
+  margin: 0.6rem 0 0;
 }
 
 .nutrienti dt {
@@ -363,20 +357,94 @@ select {
   font-weight: 600;
 }
 
+.pasti {
+  padding-block: 0;
+}
+
+.pasto + .pasto {
+  border-top: 1px solid var(--bordo);
+}
+
 .pasto-testata {
+  position: relative;
   display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  margin-bottom: 0.25rem;
+  align-items: center;
+  min-height: 3rem;
+}
+
+.pasto-kcal,
+.pasto.vuoto .aggiungi {
+  margin-left: auto;
 }
 
 .pasto-kcal {
   font-weight: 600;
 }
 
-.pasto .pulsante-secondario {
-  margin-top: 0.5rem;
-  width: 100%;
+.pasto-azione {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--verde);
+  cursor: pointer;
+}
+
+.pasto-azione svg {
+  width: 1.35rem;
+  height: 1.35rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pasto-azione.aggiungi {
+  margin-right: -0.6rem;
+}
+
+.pasto-azione.aggiungi svg {
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--verde) 14%, transparent);
+}
+
+/* In un pasto vuoto si può toccare tutta la riga */
+.pasto.vuoto .aggiungi::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.pasto .elenco {
+  margin: 0 0 0.35rem;
+}
+
+.pasto .elenco li + li {
+  border-top: 0;
+}
+
+.pasto .riga,
+.peso-giorno .riga {
+  grid-template-areas: 'nome kcal';
+  min-height: 2.75rem;
+  padding: 0.3rem 0;
+  line-height: 1.3;
+}
+
+.pasto .riga-dettaglio {
+  white-space: nowrap;
+}
+
+.pasto .riga-kcal {
+  font-weight: normal;
 }
 
 /* Elenchi */
@@ -752,12 +820,6 @@ legend {
   margin: 0.25rem 0 0;
 }
 
-.salva-preferito {
-  display: block;
-  margin: 0.75rem auto 0;
-  font-size: 0.9rem;
-}
-
 .pasti-preferiti,
 .ricette {
   margin-top: 2rem;
@@ -942,7 +1004,7 @@ legend {
   border-radius: var(--raggio);
   box-shadow: var(--ombra);
   padding: 0 1rem;
-  margin-top: 1rem;
+  margin-top: 0.75rem;
 }
 
 .andamento-peso {

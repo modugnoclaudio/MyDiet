@@ -1,21 +1,17 @@
 import { formattaNumero } from '../lib/formato';
-import { avanzamentoObiettivo } from '../lib/obiettivo';
+import type { AvanzamentoObiettivo } from '../lib/obiettivo';
 
 interface Props {
+  /** kcal del giorno, già arrotondate come vengono mostrate */
   kcal: number;
-  obiettivoKcal: number | null;
+  obiettivoKcal: number;
+  avanzamento: AvanzamentoObiettivo;
 }
 
 /** Barra di avanzamento delle kcal del giorno rispetto all'obiettivo. */
-export function BarraObiettivo({ kcal: kcalEsatte, obiettivoKcal }: Props) {
-  // Si calcola sulle kcal arrotondate che vengono mostrate, così consumate + rimanenti = obiettivo.
-  const kcal = Math.round(kcalEsatte);
-  const avanzamento = avanzamentoObiettivo(kcal, obiettivoKcal);
-  if (!avanzamento || obiettivoKcal === null) {
-    return <p class="nota">Imposta un obiettivo giornaliero nelle Impostazioni per vedere la barra di avanzamento.</p>;
-  }
+export function BarraObiettivo({ kcal, obiettivoKcal, avanzamento }: Props) {
   return (
-    <div class={`obiettivo${avanzamento.superato ? ' superato' : ''}`}>
+    <>
       <div
         class="barra"
         role="progressbar"
@@ -23,19 +19,16 @@ export function BarraObiettivo({ kcal: kcalEsatte, obiettivoKcal }: Props) {
         aria-valuemin={0}
         aria-valuemax={obiettivoKcal}
         aria-valuenow={kcal}
+        aria-valuetext={`${formattaNumero(kcal)} di ${formattaNumero(obiettivoKcal)} kcal`}
       >
         <div class="barra-riempimento" style={{ width: `${avanzamento.percentualeBarra}%` }} />
       </div>
       <p class="obiettivo-testo">
         <span>
-          {formattaNumero(kcal)} / {formattaNumero(obiettivoKcal)} kcal ({formattaNumero(avanzamento.percentuale)}%)
+          {formattaNumero(kcal)} di {formattaNumero(obiettivoKcal)} kcal
         </span>
-        <span>
-          {avanzamento.superato
-            ? `Superato di ${formattaNumero(avanzamento.eccedenza)} kcal`
-            : `Restano ${formattaNumero(avanzamento.rimanenti)} kcal`}
-        </span>
+        <span>{formattaNumero(avanzamento.percentuale)}%</span>
       </p>
-    </div>
+    </>
   );
 }
