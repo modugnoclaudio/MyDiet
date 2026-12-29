@@ -116,7 +116,7 @@ MyDiet/
 │   ├── db/             # IndexedDB: schema, migrazioni, lettura e scrittura
 │   └── data/           # Alimenti di base CREA (generati da script)
 ├── scripts/            # Importazione dati CREA e Content Security Policy
-├── docs/               # Verifica dei dati CREA, sicurezza, immagini
+├── docs/               # Verifica dei dati CREA, sicurezza, modifiche future, immagini
 ├── public/             # Icona dell'app
 └── .github/            # Workflow di deploy e Dependabot
 ```
@@ -137,6 +137,8 @@ I valori sono indicativi e non sostituiscono il parere di un medico o di un nutr
 - **Nessun codice a barre**: i prodotti confezionati vanno inseriti a mano con i valori dell'etichetta.
 - **Solo macronutrienti**: niente vitamine, minerali o sodio.
 - Gli alimenti di base non comprendono dolci, formaggi e salumi, che variano molto da marca a marca.
+
+Le modifiche in programma sono in [docs/modifiche-future.md](docs/modifiche-future.md).
 
 ---
 
