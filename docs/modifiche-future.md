@@ -17,14 +17,13 @@ Elenco delle modifiche da fare, in ordine di priorità. Quando una è online si 
 
 ## In corso
 
-| Modifica | Cosa fa |
-| --- | --- |
-| Inserimento più veloce | La finestra resta aperta per aggiungere più alimenti di seguito; "Annulla" dopo un inserimento; il tasto Indietro di Android torna al passaggio precedente o chiude la finestra, non l'app |
+Niente al momento.
 
 ## Fatte
 
 | Modifica | Online dal |
 | --- | --- |
+| Inserimento più veloce: più alimenti di seguito, "Annulla" e tasto Indietro di Android | 29/12/2026 |
 | Ricerca degli alimenti: singolari, plurali, sinonimi e alimenti comuni per primi | 29/12/2026 |
 | Peso corporeo | 23/11/2026 |
 | Ricette | 23/11/2026 |
