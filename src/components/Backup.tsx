@@ -4,6 +4,7 @@ import { dataISO } from '../lib/date';
 import { formattaData } from '../lib/formato';
 import { leggiTuttiIDati, sostituisciTuttiIDati } from '../db/backup';
 import { salvaImpostazioni } from '../db/impostazioni';
+import { Conferma } from './Conferma';
 import { Errori } from './Errori';
 
 interface Props {
@@ -128,7 +129,7 @@ export function Backup({ oggi, onImportato }: Props) {
     navigator.canShare({ files: [new File([''], 'prova.json', { type: 'application/json' })] });
 
   return (
-    <section class="backup">
+    <section class="backup foglio tenue">
       <h2>Backup</h2>
       <p>
         I dati sono solo su questo dispositivo. Un backup ti serve se cambi telefono o il browser li cancella.
@@ -164,23 +165,21 @@ export function Backup({ oggi, onImportato }: Props) {
       </div>
 
       {daConfermare && (
-        <div class="conferma-importazione" role="alertdialog" aria-label="Conferma importazione">
+        <Conferma
+          titolo="Sostituire tutti i dati?"
+          azione="Sostituisci"
+          linguetta="Importazione"
+          onConferma={confermaImportazione}
+          onAnnulla={() => setDaConfermare(null)}
+        >
           <p>
             Il backup del <strong>{formattaData(dataISO(new Date(daConfermare.backup.esportato)))}</strong> contiene{' '}
             {descrivi(daConfermare.nelFile)}.
           </p>
           <p>
-            <strong>Sostituirà tutti i dati attuali</strong> ({descrivi(daConfermare.attuali)}), che andranno persi.
+            <strong>I dati attuali andranno persi</strong>: {descrivi(daConfermare.attuali)}.
           </p>
-          <div class="azioni">
-            <button type="button" class="pulsante-secondario" onClick={() => setDaConfermare(null)}>
-              Annulla
-            </button>
-            <button type="button" class="pulsante-pericolo" onClick={() => void confermaImportazione()}>
-              Sostituisci i dati
-            </button>
-          </div>
-        </div>
+        </Conferma>
       )}
       <Errori errori={errori} />
       {messaggio && (

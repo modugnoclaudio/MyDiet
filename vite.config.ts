@@ -14,19 +14,24 @@ export default defineConfig({
     pluginSicurezza(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['icon.svg'],
+      includeAssets: ['icon.svg', 'apple-touch-icon.png'],
+      // Il carattere fa parte dell'app: deve esserci anche offline
+      workbox: { globPatterns: ['**/*.{js,css,html,woff2}'] },
       manifest: {
         name: 'MyDiet',
         short_name: 'MyDiet',
         description: 'Traccia gli alimenti mangiati durante la giornata e le relative calorie.',
         lang: 'it',
-        theme_color: '#2e7d32',
-        background_color: '#ffffff',
+        theme_color: '#13684f',
+        background_color: '#13684f',
         display: 'standalone',
         start_url: '.',
         scope: '.',
         icons: [
-          { src: 'icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any maskable' },
+          { src: 'icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' },
+          { src: 'icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+          { src: 'icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+          { src: 'icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
         ],
       },
     }),

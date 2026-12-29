@@ -4,6 +4,7 @@ import { formattaNumero } from '../lib/formato';
 import { cercaAlimenti } from '../lib/ricerca';
 import type { AlimentoPersonale, Ricetta } from '../lib/tipi';
 import { eliminaAlimentoPersonale, elencaAlimentiPersonali } from '../db/alimenti';
+import { Conferma } from './Conferma';
 import { Dialogo } from './Dialogo';
 import { ModuloAlimento } from './ModuloAlimento';
 import { ModuloRicetta } from './ModuloRicetta';
@@ -23,6 +24,7 @@ export function AlimentiPersonali() {
   const [inModifica, setInModifica] = useState<AlimentoPersonale | null | undefined>(undefined);
   // undefined = chiuso, null = nuova ricetta
   const [ricettaInModifica, setRicettaInModifica] = useState<RicettaSalvata | null | undefined>(undefined);
+  const [daEliminare, setDaEliminare] = useState<AlimentoPersonale | null>(null);
 
   const carica = useCallback(async () => setTutti(await elencaAlimentiPersonali()), []);
   const alimenti = useMemo(() => tutti && tutti.filter((a) => !eRicetta(a)), [tutti]);
@@ -39,8 +41,8 @@ export function AlimentiPersonali() {
   const chiudiRicetta = useCallback(() => setRicettaInModifica(undefined), []);
 
   async function elimina(alimento: AlimentoPersonale) {
-    if (!window.confirm(`Eliminare “${nomeCompleto(alimento)}”? Le voci del diario già inserite non cambiano.`)) return;
     await eliminaAlimentoPersonale(alimento.id);
+    setDaEliminare(null);
     setInModifica(undefined);
     setRicettaInModifica(undefined);
     await carica();
@@ -48,41 +50,43 @@ export function AlimentiPersonali() {
 
   return (
     <div class="alimenti">
-      <h1>I tuoi alimenti</h1>
-      <p class="nota">
-        Valori per 100 g, copiati dall’etichetta.
-      </p>
-      <button type="button" class="pulsante" onClick={() => setInModifica(null)}>
-        + Nuovo alimento
-      </button>
-      {alimenti && alimenti.length > 0 && (
-        <input
-          type="search"
-          class="ricerca"
-          placeholder="Cerca tra i tuoi alimenti"
-          aria-label="Cerca tra i tuoi alimenti"
-          value={ricerca}
-          onInput={(e) => setRicerca(e.currentTarget.value)}
-        />
-      )}
-      {alimenti === null ? (
-        <p class="nota">Caricamento…</p>
-      ) : alimenti.length === 0 ? (
-        <p class="nota">Non hai ancora inserito alimenti.</p>
-      ) : (
-        <ul class="elenco">
-          {visibili.map((alimento) => (
-            <li key={alimento.id}>
-              <button type="button" class="riga" onClick={() => setInModifica(alimento)}>
-                <span class="riga-nome">{nomeCompleto(alimento)}</span>
-                <span class="riga-kcal">{formattaNumero(alimento.valori.kcal)} kcal/100 g</span>
-              </button>
-            </li>
-          ))}
-        </ul>
-      )}
+      <header class="testata">
+        <h1>I tuoi alimenti</h1>
+        <p class="nota">Valori per 100 g, copiati dall’etichetta.</p>
+      </header>
+      <section class="foglio" aria-label="Alimenti">
+        <button type="button" class="pulsante" onClick={() => setInModifica(null)}>
+          + Nuovo alimento
+        </button>
+        {alimenti && alimenti.length > 0 && (
+          <input
+            type="search"
+            class="ricerca"
+            placeholder="Cerca tra i tuoi alimenti"
+            aria-label="Cerca tra i tuoi alimenti"
+            value={ricerca}
+            onInput={(e) => setRicerca(e.currentTarget.value)}
+          />
+        )}
+        {alimenti === null ? (
+          <p class="nota">Caricamento…</p>
+        ) : alimenti.length === 0 ? (
+          <p class="nota">Non hai ancora inserito alimenti.</p>
+        ) : (
+          <ul class="elenco">
+            {visibili.map((alimento) => (
+              <li key={alimento.id}>
+                <button type="button" class="riga" onClick={() => setInModifica(alimento)}>
+                  <span class="riga-nome">{nomeCompleto(alimento)}</span>
+                  <span class="riga-kcal">{formattaNumero(alimento.valori.kcal)} kcal/100 g</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
 
-      <section class="ricette">
+      <section class="ricette foglio tenue">
         <h2>Le tue ricette</h2>
         <p class="nota">
           Indica gli ingredienti: l’app calcola le calorie.
@@ -125,7 +129,7 @@ export function AlimentiPersonali() {
           {ricettaInModifica && (
             <>
               <p class="nota">Le voci già nel diario non cambiano.</p>
-              <button type="button" class="pulsante-pericolo" onClick={() => void elimina(ricettaInModifica)}>
+              <button type="button" class="pulsante-pericolo" onClick={() => setDaEliminare(ricettaInModifica)}>
                 Elimina ricetta
               </button>
             </>
@@ -146,12 +150,24 @@ export function AlimentiPersonali() {
           {inModifica && (
             <>
               <p class="nota">Le voci già nel diario non cambiano.</p>
-              <button type="button" class="pulsante-pericolo" onClick={() => void elimina(inModifica)}>
+              <button type="button" class="pulsante-pericolo" onClick={() => setDaEliminare(inModifica)}>
                 Elimina alimento
               </button>
             </>
           )}
         </Dialogo>
+      )}
+
+      {daEliminare && (
+        <Conferma
+          titolo={`Eliminare “${nomeCompleto(daEliminare)}”?`}
+          azione="Elimina"
+          linguetta={eRicetta(daEliminare) ? 'Ricetta' : 'Alimento'}
+          onConferma={() => elimina(daEliminare)}
+          onAnnulla={() => setDaEliminare(null)}
+        >
+          Le voci già nel diario non cambiano.
+        </Conferma>
       )}
     </div>
   );

@@ -4,6 +4,7 @@ import { formattaNumero } from '../lib/formato';
 import type { PastoPreferito } from '../lib/tipi';
 import { DatiNonValidiError } from '../db/errori';
 import { eliminaPastoPreferito, elencaPastiPreferiti, salvaPastoPreferito } from '../db/pastiPreferiti';
+import { Conferma } from './Conferma';
 import { Dialogo } from './Dialogo';
 import { Errori } from './Errori';
 import { ContenutoPasto } from './SalvaPastoPreferito';
@@ -14,6 +15,7 @@ export function PastiPreferiti() {
   const [aperto, setAperto] = useState<PastoPreferito | null>(null);
   const [nome, setNome] = useState('');
   const [errori, setErrori] = useState<string[]>([]);
+  const [daConfermare, setDaConfermare] = useState(false);
 
   const carica = useCallback(async () => setPasti(await elencaPastiPreferiti()), []);
   useEffect(() => {
@@ -25,6 +27,7 @@ export function PastiPreferiti() {
     setAperto(pasto);
     setNome(pasto.nome);
     setErrori([]);
+    setDaConfermare(false);
   }
 
   async function rinomina(evento: Event) {
@@ -40,14 +43,14 @@ export function PastiPreferiti() {
   }
 
   async function elimina() {
-    if (!aperto || !window.confirm(`Eliminare il pasto preferito “${aperto.nome}”? Le voci già nel diario non cambiano.`)) return;
+    if (!aperto) return;
     await eliminaPastoPreferito(aperto.id);
     setAperto(null);
     await carica();
   }
 
   return (
-    <section class="pasti-preferiti">
+    <section class="pasti-preferiti foglio ultimo">
       <h2>Pasti preferiti</h2>
       {pasti === null ? null : pasti.length === 0 ? (
         <p class="nota">
@@ -79,7 +82,7 @@ export function PastiPreferiti() {
             <ContenutoPasto voci={aperto.elementi} />
             <Errori errori={errori} />
             <div class="azioni">
-              <button type="button" class="pulsante-pericolo" onClick={() => void elimina()}>
+              <button type="button" class="pulsante-pericolo" onClick={() => setDaConfermare(true)}>
                 Elimina
               </button>
               <button type="submit" class="pulsante">
@@ -87,6 +90,17 @@ export function PastiPreferiti() {
               </button>
             </div>
           </form>
+          {daConfermare && (
+            <Conferma
+              titolo={`Eliminare “${aperto.nome}”?`}
+              azione="Elimina"
+              linguetta="Pasto preferito"
+              onConferma={elimina}
+              onAnnulla={() => setDaConfermare(false)}
+            >
+              Le voci già nel diario non cambiano.
+            </Conferma>
+          )}
         </Dialogo>
       )}
     </section>

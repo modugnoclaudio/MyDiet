@@ -30,3 +30,14 @@ export function avanzamentoObiettivo(
     superato: kcalConsumate > obiettivoKcal,
   };
 }
+
+/**
+ * Larghezze (in percentuale della barra) dei pasti, nell'ordine ricevuto.
+ * La barra intera vale l'obiettivo, o il totale del giorno se lo supera: così
+ * i segmenti non escono mai dalla barra.
+ */
+export function segmentiBarra(kcalPasti: readonly number[], obiettivoKcal: number): number[] {
+  const kcal = kcalPasti.map((k) => (Number.isFinite(k) && k > 0 ? k : 0));
+  const intero = Math.max(obiettivoKcal, kcal.reduce((somma, k) => somma + k, 0));
+  return kcal.map((k) => (intero > 0 ? (k / intero) * 100 : 0));
+}

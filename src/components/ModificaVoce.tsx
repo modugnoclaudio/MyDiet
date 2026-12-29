@@ -2,24 +2,28 @@ import { useEffect, useMemo, useState } from 'preact/hooks';
 import { ALIMENTI_BASE } from '../data/alimentiBase';
 import { nomeCompleto } from '../lib/alimenti';
 import { valoriVoce } from '../lib/diario';
+import { descriviEliminazioneVoce } from '../lib/eliminazione';
 import { formattaNumero } from '../lib/formato';
-import type { Unita, VoceDiario } from '../lib/tipi';
+import { ETICHETTE_PASTI, PASTI, type Unita, type VoceDiario } from '../lib/tipi';
 import { descriviMisura, leggiQuantita, unitaDisponibili, unitaPerModifica } from '../lib/unita';
 import { aggiornaVoce, eliminaVoce } from '../db/diario';
 import { leggiUnitaPersonali } from '../db/unita';
 import { CampoQuantita } from './CampoQuantita';
+import { Conferma } from './Conferma';
 import { Dialogo } from './Dialogo';
 import { Errori } from './Errori';
 import { Nutrienti } from './Nutrienti';
 
 interface Props {
   voce: VoceDiario;
+  /** tutte le voci del giorno, per dire il nuovo totale prima di eliminare */
+  vociDelGiorno: readonly VoceDiario[];
   onChiudi: () => void;
   onModificata: () => void;
 }
 
 /** Modifica di quantità e pasto di una voce del diario, o sua eliminazione. */
-export function ModificaVoce({ voce, onChiudi, onModificata }: Props) {
+export function ModificaVoce({ voce, vociDelGiorno, onChiudi, onModificata }: Props) {
   const [quantita, setQuantita] = useState(
     String(voce.misura ? voce.misura.quantita : voce.grammi).replace('.', ','),
   );
@@ -27,6 +31,7 @@ export function ModificaVoce({ voce, onChiudi, onModificata }: Props) {
   const [unitaPersonali, setUnitaPersonali] = useState<Unita[]>([]);
   const [pasto, setPasto] = useState(voce.pasto);
   const [errori, setErrori] = useState<string[]>([]);
+  const [daConfermare, setDaConfermare] = useState(false);
 
   useEffect(() => {
     void leggiUnitaPersonali(voce.alimento.id).then(setUnitaPersonali);
@@ -60,7 +65,6 @@ export function ModificaVoce({ voce, onChiudi, onModificata }: Props) {
   }
 
   async function elimina() {
-    if (!window.confirm(`Eliminare “${nomeCompleto(voce.alimento)}” dal diario?`)) return;
     await eliminaVoce(voce.id);
     onModificata();
   }
@@ -99,7 +103,7 @@ export function ModificaVoce({ voce, onChiudi, onModificata }: Props) {
         )}
         <Errori errori={errori} />
         <div class="azioni fisse">
-          <button type="button" class="pulsante-pericolo" onClick={() => void elimina()}>
+          <button type="button" class="pulsante-pericolo" onClick={() => setDaConfermare(true)}>
             Elimina
           </button>
           <button type="submit" class="pulsante">
@@ -107,6 +111,18 @@ export function ModificaVoce({ voce, onChiudi, onModificata }: Props) {
           </button>
         </div>
       </form>
+      {daConfermare && (
+        <Conferma
+          titolo={`Eliminare “${nomeCompleto(voce.alimento)}”?`}
+          azione="Elimina"
+          linguetta={ETICHETTE_PASTI[voce.pasto]}
+          fascia={PASTI.indexOf(voce.pasto) + 1}
+          onConferma={elimina}
+          onAnnulla={() => setDaConfermare(false)}
+        >
+          {descriviEliminazioneVoce(voce, vociDelGiorno)}
+        </Conferma>
+      )}
     </Dialogo>
   );
 }

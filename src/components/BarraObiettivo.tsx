@@ -1,15 +1,19 @@
 import { formattaNumero } from '../lib/formato';
-import type { AvanzamentoObiettivo } from '../lib/obiettivo';
+import { segmentiBarra, type AvanzamentoObiettivo } from '../lib/obiettivo';
+import { PASTI } from '../lib/tipi';
 
 interface Props {
   /** kcal del giorno, già arrotondate come vengono mostrate */
   kcal: number;
+  /** kcal di ciascun pasto, nell'ordine di `PASTI`: una parte della barra per ognuno */
+  kcalPasti: readonly number[];
   obiettivoKcal: number;
   avanzamento: AvanzamentoObiettivo;
 }
 
-/** Barra di avanzamento delle kcal del giorno rispetto all'obiettivo. */
-export function BarraObiettivo({ kcal, obiettivoKcal, avanzamento }: Props) {
+/** Barra delle kcal del giorno rispetto all'obiettivo, divisa per pasto (stessi toni delle fasce del diario). */
+export function BarraObiettivo({ kcal, kcalPasti, obiettivoKcal, avanzamento }: Props) {
+  const larghezze = segmentiBarra(kcalPasti, obiettivoKcal);
   return (
     <>
       <div
@@ -21,7 +25,10 @@ export function BarraObiettivo({ kcal, obiettivoKcal, avanzamento }: Props) {
         aria-valuenow={kcal}
         aria-valuetext={`${formattaNumero(kcal)} di ${formattaNumero(obiettivoKcal)} kcal`}
       >
-        <div class="barra-riempimento" style={{ width: `${avanzamento.percentualeBarra}%` }} />
+        {larghezze.map(
+          (larghezza, i) =>
+            larghezza > 0 && <div key={PASTI[i]} class={`barra-pasto barra-pasto-${i + 1}`} style={{ width: `${larghezza}%` }} />,
+        )}
       </div>
       <p class="obiettivo-testo">
         <span>

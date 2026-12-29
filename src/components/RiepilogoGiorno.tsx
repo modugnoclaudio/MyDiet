@@ -1,18 +1,22 @@
+import { totaleVoci, totaliPerPasto } from '../lib/diario';
 import { formattaNumero } from '../lib/formato';
 import { avanzamentoObiettivo } from '../lib/obiettivo';
-import type { ValoriNutrizionali } from '../lib/tipi';
+import { PASTI, type VoceDiario } from '../lib/tipi';
 import { BarraObiettivo } from './BarraObiettivo';
 import { Nutrienti } from './Nutrienti';
 
 interface Props {
-  totale: ValoriNutrizionali;
+  /** voci del giorno */
+  voci: readonly VoceDiario[];
   obiettivoKcal: number | null;
   /** il giorno è già finito: "Restavano" invece di "Restano" */
   passato: boolean;
 }
 
 /** Totale del giorno: kcal che restano, barra dell'obiettivo e macronutrienti. */
-export function RiepilogoGiorno({ totale, obiettivoKcal, passato }: Props) {
+export function RiepilogoGiorno({ voci, obiettivoKcal, passato }: Props) {
+  const totale = totaleVoci(voci);
+  const perPasto = totaliPerPasto(voci);
   // Si calcola sulle kcal arrotondate che vengono mostrate, così mangiate + restanti = obiettivo.
   const kcal = Math.round(totale.kcal);
   const avanzamento = avanzamentoObiettivo(kcal, obiettivoKcal);
@@ -26,7 +30,12 @@ export function RiepilogoGiorno({ totale, obiettivoKcal, passato }: Props) {
             {avanzamento.superato ? 'Superato di' : passato ? 'Restavano' : 'Restano'}{' '}
             <strong>{formattaNumero(avanzamento.superato ? avanzamento.eccedenza : avanzamento.rimanenti)}</strong> kcal
           </p>
-          <BarraObiettivo kcal={kcal} obiettivoKcal={obiettivoKcal} avanzamento={avanzamento} />
+          <BarraObiettivo
+            kcal={kcal}
+            kcalPasti={PASTI.map((pasto) => perPasto[pasto].kcal)}
+            obiettivoKcal={obiettivoKcal}
+            avanzamento={avanzamento}
+          />
         </>
       ) : (
         <>

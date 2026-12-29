@@ -6,9 +6,12 @@
     <!-- Segue la dimensione dei caratteri scelta sul telefono (dove il browser lo supporta) -->
     <meta name="text-scale" content="scale" />
     <meta name="description" content="Traccia gli alimenti mangiati durante la giornata e le relative calorie." />
-    <meta name="theme-color" content="#2e7d32" />
+    <!-- Stesso verde della testata (--testata in style.css) -->
+    <meta name="theme-color" content="#13684f" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0a3528" media="(prefers-color-scheme: dark)" />
+    <link rel="preload" href="/src/fonts/gabarito-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="icon" type="image/svg+xml" href="/icon.svg" />
-    <link rel="apple-touch-icon" href="/icon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <title>MyDiet</title>
   </head>
   <body>
