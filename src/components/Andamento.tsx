@@ -29,13 +29,13 @@ export function Andamento({ oggi, onApriGiorno }: Props) {
     let attuale = true;
     void Promise.all([leggiVociTraDate(periodo.inizio, periodo.fine), leggiImpostazioni()]).then(([voci, impostazioni]) => {
       if (!attuale) return;
-      setDati({ riepilogo: riepilogoPeriodo(voci, periodo, impostazioni.obiettivoKcal), obiettivo: impostazioni.obiettivoKcal });
+      setDati({ riepilogo: riepilogoPeriodo(voci, periodo, impostazioni.obiettivoKcal, oggi), obiettivo: impostazioni.obiettivoKcal });
     });
     setSelezionato(null);
     return () => {
       attuale = false;
     };
-  }, [periodo]);
+  }, [periodo, oggi]);
 
   function cambiaTipo(tipo: TipoPeriodo) {
     if (tipo !== periodo.tipo) setPeriodo(periodoDi(tipo, oggi));
@@ -44,6 +44,9 @@ export function Andamento({ oggi, onApriGiorno }: Props) {
   const riepilogo = dati?.riepilogo;
   // Nel periodo in corso i giorni futuri non vanno mostrati come "senza dati"
   const giorni = riepilogo?.giorni.filter((g) => g.data <= oggi) ?? [];
+  const oggiConDati = giorni.some((g) => g.inCorso && g.kcal !== null);
+  // Se oggi ha già superato l'obiettivo la colonna è "oltre", non "in corso"
+  const colonnaInCorso = giorni.some((g) => g.inCorso && g.kcal !== null && !g.oltreObiettivo);
   const giornoScelto = riepilogo?.giorni.find((g) => g.data === selezionato);
 
   return (
@@ -85,10 +88,23 @@ export function Andamento({ oggi, onApriGiorno }: Props) {
             selezionato={selezionato}
             onSeleziona={setSelezionato}
           />
-          {dati.obiettivo !== null && (
+          {(dati.obiettivo !== null || colonnaInCorso) && (
             <p class="grafico-legenda">
-              <span class="chiave entro" aria-hidden="true" /> entro l’obiettivo
-              <span class="chiave oltre" aria-hidden="true" /> oltre l’obiettivo
+              {dati.obiettivo !== null && (
+                <>
+                  <span>
+                    <span class="chiave entro" aria-hidden="true" /> entro l’obiettivo
+                  </span>
+                  <span>
+                    <span class="chiave oltre" aria-hidden="true" /> oltre l’obiettivo
+                  </span>
+                </>
+              )}
+              {colonnaInCorso && (
+                <span>
+                  <span class="chiave in-corso" aria-hidden="true" /> oggi, in corso
+                </span>
+              )}
             </p>
           )}
           <p class="grafico-dettaglio" role="status">
@@ -97,7 +113,8 @@ export function Andamento({ oggi, onApriGiorno }: Props) {
                 <strong>{formattaData(giornoScelto.data)}</strong>:{' '}
                 {giornoScelto.kcal === null ? 'nessun dato' : `${formattaNumero(giornoScelto.kcal)} kcal`}
                 {giornoScelto.oltreObiettivo === true && ' · ▲ oltre l’obiettivo'}
-                {giornoScelto.oltreObiettivo === false && ' · entro l’obiettivo'}{' '}
+                {giornoScelto.oltreObiettivo === false && ' · entro l’obiettivo'}
+                {giornoScelto.inCorso && giornoScelto.kcal !== null && ' · giornata in corso'}{' '}
                 <button type="button" class="collegamento" onClick={() => onApriGiorno(giornoScelto.data)}>
                   Apri nel diario
                 </button>
@@ -107,25 +124,31 @@ export function Andamento({ oggi, onApriGiorno }: Props) {
             )}
           </p>
 
-          <div class="statistiche">
-            <div class="statistica">
-              <span class="statistica-etichetta">Media giornaliera</span>
-              <span class="statistica-valore">{formattaNumero(riepilogo.media!.kcal)} kcal</span>
-            </div>
-            {riepilogo.giorniEntroObiettivo !== null && (
-              <div class="statistica">
-                <span class="statistica-etichetta">Giorni entro l’obiettivo</span>
-                <span class="statistica-valore">
-                  {riepilogo.giorniEntroObiettivo} su {riepilogo.giorniConDati}
-                </span>
+          {riepilogo.media === null ? (
+            <p class="nota">La giornata in corso non conta nelle medie: le vedrai da domani.</p>
+          ) : (
+            <>
+              <div class="statistiche">
+                <div class="statistica">
+                  <span class="statistica-etichetta">Media giornaliera</span>
+                  <span class="statistica-valore">{formattaNumero(riepilogo.media.kcal)} kcal</span>
+                </div>
+                {riepilogo.giorniEntroObiettivo !== null && (
+                  <div class="statistica">
+                    <span class="statistica-etichetta">Giorni entro l’obiettivo</span>
+                    <span class="statistica-valore">
+                      {riepilogo.giorniEntroObiettivo} su {riepilogo.giorniFiniti}
+                    </span>
+                  </div>
+                )}
               </div>
-            )}
-          </div>
-          <Nutrienti valori={riepilogo.media!} />
-          <p class="nota">
-            Medie calcolate sui {riepilogo.giorniConDati === 1 ? 'l’unico giorno' : `${riepilogo.giorniConDati} giorni`} con
-            alimenti registrati.
-          </p>
+              <Nutrienti valori={riepilogo.media} />
+              <p class="nota">
+                Media di {riepilogo.giorniFiniti} {riepilogo.giorniFiniti === 1 ? 'giorno' : 'giorni'} con alimenti
+                registrati{oggiConDati && ', oggi escluso'}.
+              </p>
+            </>
+          )}
 
           <details class="tabella-andamento">
             <summary>Mostra i valori in tabella</summary>
@@ -143,7 +166,7 @@ export function Andamento({ oggi, onApriGiorno }: Props) {
                     <th scope="row">{formattaData(g.data)}</th>
                     <td>{g.kcal === null ? '—' : formattaNumero(g.kcal)}</td>
                     {dati.obiettivo !== null && (
-                      <td>{g.oltreObiettivo === null ? '—' : g.oltreObiettivo ? '▲ oltre' : 'entro'}</td>
+                      <td>{g.oltreObiettivo ? '▲ oltre' : g.kcal === null ? '—' : g.inCorso ? 'in corso' : 'entro'}</td>
                     )}
                   </tr>
                 ))}

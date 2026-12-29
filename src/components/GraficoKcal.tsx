@@ -81,7 +81,7 @@ export function GraficoKcal({ giorni, obiettivoKcal, tipo, selezionato, onSelezi
           const [primaRiga, secondaRiga] =
             tipo === 'settimana' ? etichettaGiornoAsse(g.data, tipo).split(' ') : [etichettaGiornoAsse(g.data, tipo), ''];
           const etichettaAccessibile = `${formattaData(g.data)}: ${
-            g.kcal === null ? 'nessun dato' : `${formattaNumero(g.kcal)} kcal${g.oltreObiettivo ? ', oltre l’obiettivo' : ''}`
+            g.kcal === null ? 'nessun dato' : `${formattaNumero(g.kcal)} kcal${g.oltreObiettivo ? ', oltre l’obiettivo' : ''}${g.inCorso ? ', giornata in corso' : ''}`
           }`;
           return (
             <g
@@ -102,7 +102,7 @@ export function GraficoKcal({ giorni, obiettivoKcal, tipo, selezionato, onSelezi
               <rect class="grafico-sfondo-giorno" x={x0} y={MARGINE.sopra} width={banda} height={areaA} />
               {g.kcal !== null && g.kcal > 0 && (
                 <path
-                  class={g.oltreObiettivo ? 'grafico-barra oltre' : 'grafico-barra'}
+                  class={`grafico-barra${g.oltreObiettivo ? ' oltre' : g.inCorso ? ' in-corso' : ''}`}
                   d={colonna(centro - barra / 2, y(g.kcal), barra, y(0) - y(g.kcal))}
                 />
               )}

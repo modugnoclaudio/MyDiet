@@ -56,46 +56,70 @@ export interface GiornoAndamento {
   valori: ValoriNutrizionali | null;
   /** kcal arrotondate come mostrate; `null` se il giorno non ha voci */
   kcal: number | null;
-  /** `null` se non c'è obiettivo o il giorno non ha voci */
+  /** vedi `superaObiettivo`; `null` anche se il giorno non ha voci */
   oltreObiettivo: boolean | null;
+  /** la giornata di oggi, non ancora finita */
+  inCorso: boolean;
 }
 
 export interface RiepilogoPeriodo {
   giorni: GiornoAndamento[];
-  /** giorni con almeno una voce (esclusi quelli futuri) */
+  /** giorni con almeno una voce, compresa la giornata in corso */
   giorniConDati: number;
-  /** media sui soli giorni con dati; `null` se non ci sono dati */
+  /** giorni con dati già finiti: gli unici che contano nelle statistiche */
+  giorniFiniti: number;
+  /** media sui soli giorni finiti; `null` se non ce ne sono */
   media: ValoriNutrizionali | null;
-  /** giorni con dati entro l'obiettivo; `null` se l'obiettivo non è impostato */
+  /** giorni finiti entro l'obiettivo; `null` se l'obiettivo non è impostato */
   giorniEntroObiettivo: number | null;
   /** kcal più alte del periodo (0 se nessun dato) */
   massimo: number;
 }
 
 /**
- * Totali giorno per giorno e medie del periodo. Le medie considerano solo i
- * giorni con voci, così un giorno non registrato non abbassa la media.
+ * Confronta le kcal (arrotondate) di un giorno con l'obiettivo. `null` se non
+ * c'è obiettivo o se la giornata in corso è ancora sotto: può sempre superarlo.
+ */
+export function superaObiettivo(kcal: number, obiettivoKcal: number | null, inCorso: boolean): boolean | null {
+  if (obiettivoKcal === null) return null;
+  if (kcal > obiettivoKcal) return true;
+  return inCorso ? null : false;
+}
+
+/** Totale di ogni data che ha almeno una voce. */
+export function totaliPerGiorno(voci: readonly VoceDiario[]): Map<string, ValoriNutrizionali> {
+  const perGiorno = new Map<string, VoceDiario[]>();
+  for (const voce of voci) {
+    const vociGiorno = perGiorno.get(voce.data);
+    if (vociGiorno) vociGiorno.push(voce);
+    else perGiorno.set(voce.data, [voce]);
+  }
+  return new Map([...perGiorno].map(([data, vociGiorno]) => [data, totaleVoci(vociGiorno)]));
+}
+
+/**
+ * Totali giorno per giorno e medie del periodo. Le statistiche considerano solo
+ * i giorni con voci già finiti: un giorno non registrato, o quello di oggi
+ * ancora a metà, abbasserebbe la media.
  */
 export function riepilogoPeriodo(
   voci: readonly VoceDiario[],
   periodo: Periodo,
   obiettivoKcal: number | null,
+  oggi: string,
 ): RiepilogoPeriodo {
-  const perGiorno = new Map<string, VoceDiario[]>();
-  for (const voce of voci) {
-    if (voce.data < periodo.inizio || voce.data > periodo.fine) continue;
-    perGiorno.set(voce.data, [...(perGiorno.get(voce.data) ?? []), voce]);
-  }
+  const totali = totaliPerGiorno(voci);
   const giorni: GiornoAndamento[] = giorniDelPeriodo(periodo).map((data) => {
-    const vociGiorno = perGiorno.get(data);
-    if (!vociGiorno) return { data, valori: null, kcal: null, oltreObiettivo: null };
-    const valori = totaleVoci(vociGiorno);
+    const inCorso = data === oggi;
+    const valori = totali.get(data);
+    if (!valori) return { data, valori: null, kcal: null, oltreObiettivo: null, inCorso };
     const kcal = Math.round(valori.kcal);
-    return { data, valori, kcal, oltreObiettivo: obiettivoKcal === null ? null : kcal > obiettivoKcal };
+    return { data, valori, kcal, oltreObiettivo: superaObiettivo(kcal, obiettivoKcal, inCorso), inCorso };
   });
   const conDati = giorni.filter((g): g is GiornoAndamento & { valori: ValoriNutrizionali; kcal: number } => g.valori !== null);
-  const somma = sommaValori(conDati.map((g) => g.valori));
-  const n = conDati.length;
+  const finiti = conDati.filter((g) => g.data < oggi);
+  const somma = sommaValori(finiti.map((g) => g.valori));
+  const n = finiti.length;
   const media: ValoriNutrizionali | null =
     n === 0
       ? null
@@ -108,9 +132,10 @@ export function riepilogoPeriodo(
         };
   return {
     giorni,
-    giorniConDati: n,
+    giorniConDati: conDati.length,
+    giorniFiniti: n,
     media,
-    giorniEntroObiettivo: obiettivoKcal === null ? null : conDati.filter((g) => g.kcal <= obiettivoKcal).length,
+    giorniEntroObiettivo: obiettivoKcal === null ? null : finiti.filter((g) => g.kcal <= obiettivoKcal).length,
     massimo: Math.max(0, ...conDati.map((g) => g.kcal)),
   };
 }

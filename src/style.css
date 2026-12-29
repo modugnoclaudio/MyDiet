@@ -510,6 +510,11 @@ select {
   margin-bottom: 0.5rem;
 }
 
+.mostra-altri {
+  width: 100%;
+  margin-top: 0.75rem;
+}
+
 .alimenti .elenco,
 .storico .elenco {
   background: var(--superficie);
@@ -922,6 +927,12 @@ legend {
   fill: var(--grafico-oltre);
 }
 
+.grafico-barra.in-corso {
+  fill: color-mix(in srgb, var(--grafico-entro) 30%, var(--superficie));
+  stroke: var(--grafico-linea);
+  stroke-width: 1.5;
+}
+
 .grafico-sfondo-giorno {
   fill: transparent;
 }
@@ -1014,7 +1025,7 @@ legend {
 .grafico-legenda {
   display: flex;
   align-items: center;
-  gap: 0.35rem;
+  gap: 0.1rem 0.75rem;
   flex-wrap: wrap;
   font-size: 0.8rem;
   color: var(--testo-tenue);
@@ -1034,7 +1045,11 @@ legend {
 
 .chiave.oltre {
   background: var(--grafico-oltre);
-  margin-left: 0.75rem;
+}
+
+.chiave.in-corso {
+  background: color-mix(in srgb, var(--grafico-entro) 30%, var(--superficie));
+  border: 1.5px solid var(--grafico-linea);
 }
 
 .grafico-dettaglio {
