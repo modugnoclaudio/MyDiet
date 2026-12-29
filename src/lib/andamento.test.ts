@@ -8,6 +8,8 @@ import {
   riepilogoPeriodo,
   scalaAsse,
   spostaPeriodo,
+  superaObiettivo,
+  totaliPerGiorno,
 } from './andamento';
 import type { VoceDiario } from './tipi';
 
@@ -60,7 +62,7 @@ describe('riepilogoPeriodo', () => {
   const settimana = periodoDi('settimana', '2026-09-26');
 
   it('calcola i totali per giorno e segna i giorni senza voci', () => {
-    const r = riepilogoPeriodo([voce('2026-09-21', 1500), voce('2026-09-21', 300.4), voce('2026-09-23', 2100)], settimana, 1800);
+    const r = riepilogoPeriodo([voce('2026-09-21', 1500), voce('2026-09-21', 300.4), voce('2026-09-23', 2100)], settimana, 1800, '2026-10-05');
     expect(r.giorni.map((g) => g.kcal)).toEqual([1800, null, 2100, null, null, null, null]);
     expect(r.giorni.map((g) => g.oltreObiettivo)).toEqual([false, null, true, null, null, null, null]);
     expect(r.giorniConDati).toBe(2);
@@ -69,14 +71,14 @@ describe('riepilogoPeriodo', () => {
   });
 
   it('fa la media solo sui giorni con dati', () => {
-    const r = riepilogoPeriodo([voce('2026-09-21', 1000, 4), voce('2026-09-22', 2000)], settimana, null);
+    const r = riepilogoPeriodo([voce('2026-09-21', 1000, 4), voce('2026-09-22', 2000)], settimana, null, '2026-10-05');
     expect(r.media).toEqual({ kcal: 1500, carboidrati: 10, proteine: 5, grassi: 2, fibre: 2 });
     expect(r.giorniEntroObiettivo).toBeNull();
     expect(r.giorni[0]?.oltreObiettivo).toBeNull();
   });
 
   it('ignora le voci fuori dal periodo e gestisce il periodo vuoto', () => {
-    const r = riepilogoPeriodo([voce('2026-09-20', 1000), voce('2026-09-28', 1000)], settimana, 1800);
+    const r = riepilogoPeriodo([voce('2026-09-20', 1000), voce('2026-09-28', 1000)], settimana, 1800, '2026-10-05');
     expect(r.giorniConDati).toBe(0);
     expect(r.media).toBeNull();
     expect(r.giorniEntroObiettivo).toBe(0);
@@ -84,8 +86,59 @@ describe('riepilogoPeriodo', () => {
   });
 
   it('confronta l’obiettivo con le kcal arrotondate mostrate', () => {
-    const r = riepilogoPeriodo([voce('2026-09-21', 1800.4)], settimana, 1800);
+    const r = riepilogoPeriodo([voce('2026-09-21', 1800.4)], settimana, 1800, '2026-10-05');
     expect(r.giorni[0]).toMatchObject({ kcal: 1800, oltreObiettivo: false });
+  });
+
+  it('non conta la giornata in corso nella media e nei giorni entro l’obiettivo', () => {
+    const r = riepilogoPeriodo([voce('2026-09-21', 1600), voce('2026-09-22', 2000), voce('2026-09-23', 300)], settimana, 1800, '2026-09-23');
+    expect(r.giorniConDati).toBe(3);
+    expect(r.giorniFiniti).toBe(2);
+    expect(r.media?.kcal).toBe(1800);
+    expect(r.giorniEntroObiettivo).toBe(1);
+    expect(r.giorni[2]).toMatchObject({ kcal: 300, oltreObiettivo: null, inCorso: true });
+    expect(r.giorni[1]?.inCorso).toBe(false);
+  });
+
+  it('non conta la giornata in corso nemmeno se ha già superato l’obiettivo', () => {
+    const r = riepilogoPeriodo([voce('2026-09-21', 1600), voce('2026-09-22', 2000)], settimana, 1800, '2026-09-22');
+    expect(r.giorni[1]?.oltreObiettivo).toBe(true);
+    expect(r.media?.kcal).toBe(1600);
+    expect(r.massimo).toBe(2000);
+  });
+
+  it('con la sola giornata in corso non ci sono medie', () => {
+    const r = riepilogoPeriodo([voce('2026-09-21', 700)], settimana, 1800, '2026-09-21');
+    expect(r).toMatchObject({ giorniConDati: 1, giorniFiniti: 0, media: null, giorniEntroObiettivo: 0 });
+  });
+});
+
+describe('superaObiettivo', () => {
+  it('confronta le kcal con l’obiettivo', () => {
+    expect(superaObiettivo(1801, 1800, false)).toBe(true);
+    expect(superaObiettivo(1800, 1800, false)).toBe(false);
+    expect(superaObiettivo(1800, null, false)).toBeNull();
+  });
+
+  it('nella giornata in corso è certo solo il superamento', () => {
+    expect(superaObiettivo(1000, 1800, true)).toBeNull();
+    expect(superaObiettivo(1900, 1800, true)).toBe(true);
+  });
+});
+
+describe('totaliPerGiorno', () => {
+  it('somma le voci di ogni data', () => {
+    const v = (data: string, kcal: number): VoceDiario => ({
+      id: `${data}-${kcal}`,
+      data,
+      pasto: 'cena',
+      grammi: 50,
+      alimento: { id: 'x', nome: 'X', valori: { kcal, carboidrati: 10, proteine: 4, grassi: 2 } },
+    });
+    const totali = totaliPerGiorno([v('2026-09-21', 200), v('2026-09-22', 100), v('2026-09-21', 400)]);
+    expect([...totali.keys()]).toEqual(['2026-09-21', '2026-09-22']);
+    expect(totali.get('2026-09-21')).toMatchObject({ kcal: 300, carboidrati: 10 });
+    expect(totaliPerGiorno([]).size).toBe(0);
   });
 });
 
