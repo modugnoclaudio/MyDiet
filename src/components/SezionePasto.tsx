@@ -12,40 +12,59 @@ interface Props {
   onSalvaPreferito: (pasto: Pasto, voci: VoceDiario[]) => void;
 }
 
-/** Voci di un pasto con il relativo totale. */
+/** Voci di un pasto con il relativo totale; un pasto vuoto occupa una sola riga, tutta da toccare. */
 export function SezionePasto({ pasto, voci, onAggiungi, onModifica, onSalvaPreferito }: Props) {
+  const etichetta = ETICHETTE_PASTI[pasto];
+  const vuoto = voci.length === 0;
+
   return (
-    <section class="pasto">
+    <section class={`pasto${vuoto ? ' vuoto' : ''}`} aria-label={etichetta}>
       <header class="pasto-testata">
-        <h2>{ETICHETTE_PASTI[pasto]}</h2>
-        <span class="pasto-kcal">{formattaNumero(totaleVoci(voci).kcal)} kcal</span>
+        <h2>{etichetta}</h2>
+        {!vuoto && (
+          <>
+            <button
+              type="button"
+              class="pasto-azione salva-preferito"
+              aria-label={`Salva ${etichetta.toLowerCase()} come pasto preferito`}
+              onClick={() => onSalvaPreferito(pasto, voci)}
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m12 4 2.5 5.1 5.6.8-4 4 .9 5.6-5-2.7-5 2.7.9-5.6-4-4 5.6-.8z" />
+              </svg>
+            </button>
+            <span class="pasto-kcal">{formattaNumero(totaleVoci(voci).kcal)} kcal</span>
+          </>
+        )}
+        <button
+          type="button"
+          class="pasto-azione aggiungi"
+          aria-label={`Aggiungi a ${etichetta.toLowerCase()}`}
+          onClick={() => onAggiungi(pasto)}
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 6v12M6 12h12" />
+          </svg>
+        </button>
       </header>
-      {voci.length === 0 ? (
-        <p class="nota">Nessun alimento</p>
-      ) : (
+      {!vuoto && (
         <ul class="elenco">
           {voci.map((voce) => (
             <li key={voce.id}>
               <button type="button" class="riga" onClick={() => onModifica(voce)}>
-                <span class="riga-nome">{nomeCompleto(voce.alimento)}</span>
-                <span class="riga-dettaglio">
-                  {voce.misura
-                    ? `${descriviMisura(voce.misura.quantita, voce.misura.unita, formattaNumero)} · ${formattaNumero(voce.grammi, 1)} g`
-                    : `${formattaNumero(voce.grammi, 1)} g`}
+                <span class="riga-nome">
+                  {nomeCompleto(voce.alimento)}{' '}
+                  <span class="riga-dettaglio">
+                    {voce.misura
+                      ? `${descriviMisura(voce.misura.quantita, voce.misura.unita, formattaNumero)} · ${formattaNumero(voce.grammi, 1)} g`
+                      : `${formattaNumero(voce.grammi, 1)} g`}
+                  </span>
                 </span>
                 <span class="riga-kcal">{formattaNumero(valoriVoce(voce).kcal)} kcal</span>
               </button>
             </li>
           ))}
         </ul>
-      )}
-      <button type="button" class="pulsante-secondario" onClick={() => onAggiungi(pasto)}>
-        + Aggiungi a {ETICHETTE_PASTI[pasto].toLowerCase()}
-      </button>
-      {voci.length > 0 && (
-        <button type="button" class="collegamento salva-preferito" onClick={() => onSalvaPreferito(pasto, voci)}>
-          ☆ Salva come pasto preferito
-        </button>
       )}
     </section>
   );

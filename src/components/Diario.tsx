@@ -109,25 +109,31 @@ export function Diario({ data, oggi, onCambiaData }: Props) {
         <p class="nota">Caricamento…</p>
       ) : (
         <>
-          <RiepilogoGiorno totale={totaleVoci(voci)} obiettivoKcal={impostazioni.obiettivoKcal} />
+          <RiepilogoGiorno
+            totale={totaleVoci(voci)}
+            obiettivoKcal={impostazioni.obiettivoKcal}
+            passato={data < oggi}
+          />
           {messaggio && (
             <p class="conferma" role="status">
               {messaggio}
             </p>
           )}
-          {PASTI.map((pasto) => (
-            <SezionePasto
-              key={pasto}
-              pasto={pasto}
-              voci={voci.filter((voce) => voce.pasto === pasto)}
-              onAggiungi={(p) => {
-                setMessaggio('');
-                setAggiungiA(p);
-              }}
-              onModifica={setInModifica}
-              onSalvaPreferito={(p, v) => setDaSalvare({ pasto: p, voci: v })}
-            />
-          ))}
+          <div class="pasti">
+            {PASTI.map((pasto) => (
+              <SezionePasto
+                key={pasto}
+                pasto={pasto}
+                voci={voci.filter((voce) => voce.pasto === pasto)}
+                onAggiungi={(p) => {
+                  setMessaggio('');
+                  setAggiungiA(p);
+                }}
+                onModifica={setInModifica}
+                onSalvaPreferito={(p, v) => setDaSalvare({ pasto: p, voci: v })}
+              />
+            ))}
+          </div>
           <section class="peso-giorno" aria-label="Peso">
             <button type="button" class="riga" onClick={() => setModificaPeso(true)}>
               <span class="riga-nome">Peso</span>
