@@ -16,12 +16,13 @@ Elenco delle modifiche da fare, in ordine di priorità. Quando una è online si 
 
 ## In corso
 
-- **Diario più compatto**: pronto, da mettere online.
+Niente al momento.
 
 ## Fatte
 
 | Modifica | Online dal |
 | --- | --- |
+| Diario più compatto: kcal che restano in primo piano, macronutrienti su una riga, pasti in un'unica scheda | 29/12/2026 |
 | Inserimento più veloce: più alimenti di seguito, "Annulla" e tasto Indietro di Android | 29/12/2026 |
 | Ricerca degli alimenti: singolari, plurali, sinonimi e alimenti comuni per primi | 29/12/2026 |
 | Peso corporeo | 23/11/2026 |
