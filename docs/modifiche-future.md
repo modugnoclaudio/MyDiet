@@ -14,12 +14,13 @@ Elenco delle modifiche da fare, in ordine di priorità. Quando una è online si 
 
 ## In corso
 
-- **Accessibilità e testi**: pronto, da mettere online.
+Niente al momento.
 
 ## Fatte
 
 | Modifica | Online dal |
 | --- | --- |
+| Accessibilità e testi: bordi più visibili, pulsanti più facili da toccare, caratteri ingranditi, spiegazioni più brevi | 29/12/2026 |
 | Storico e statistiche: la giornata in corso non conta nelle medie, elenco dei giorni più corto | 29/12/2026 |
 | Diario più compatto: kcal che restano in primo piano, macronutrienti su una riga, pasti in un'unica scheda | 29/12/2026 |
 | Inserimento più veloce: più alimenti di seguito, "Annulla" e tasto Indietro di Android | 29/12/2026 |
