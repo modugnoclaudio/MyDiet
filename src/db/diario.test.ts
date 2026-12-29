@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { creaVoce } from '../lib/diario';
 import type { AlimentoPersonale } from '../lib/tipi';
 import { salvaAlimentoPersonale } from './alimenti';
-import { aggiornaVoce, aggiungiVoce, aggiungiVoci, eliminaVoce, giorniConVoci, leggiVociDelGiorno, leggiVociTraDate } from './diario';
+import { aggiornaVoce, aggiungiVoce, aggiungiVoci, eliminaVoce, eliminaVoci, giorniConVoci, leggiVociDelGiorno, leggiVociTraDate } from './diario';
 import { DatiNonValidiError } from './errori';
 import { databaseVuoto } from './test-utils';
 
@@ -58,6 +58,13 @@ describe('diario', () => {
       await aggiungiVoce(creaVoce(mela, data, 'pranzo', 100));
     }
     expect((await leggiVociTraDate('2026-09-21', '2026-09-23')).map((v) => v.data).sort()).toEqual(['2026-09-21', '2026-09-23']);
+  });
+
+  it('elimina più voci insieme, lasciando le altre', async () => {
+    const voci = await aggiungiVoci([creaVoce(mela, '2026-09-24', 'pranzo', 100), creaVoce(mela, '2026-09-24', 'pranzo', 50)]);
+    const altra = await aggiungiVoce(creaVoce(mela, '2026-09-24', 'cena', 80));
+    await eliminaVoci([...voci.map((v) => v.id), 'inesistente']);
+    expect(await leggiVociDelGiorno('2026-09-24')).toEqual([altra]);
   });
 
   it('aggiunge più voci insieme, oppure nessuna se una non è valida', async () => {

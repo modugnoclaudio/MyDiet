@@ -57,3 +57,10 @@ export async function aggiornaVoce(voce: VoceDiario): Promise<void> {
 export async function eliminaVoce(id: string): Promise<void> {
   await (await getDb()).delete('diario', id);
 }
+
+/** Elimina più voci in un'unica operazione (es. per annullare un inserimento). */
+export async function eliminaVoci(ids: readonly string[]): Promise<void> {
+  const tx = (await getDb()).transaction('diario', 'readwrite');
+  await Promise.all(ids.map((id) => tx.store.delete(id)));
+  await tx.done;
+}
