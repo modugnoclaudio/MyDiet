@@ -266,8 +266,7 @@ export function ModuloRicetta({ iniziale, onSalvato, onAnnulla }: Props) {
         </label>
       </div>
       <p class="nota">
-        Facoltativo ma consigliato: la cottura cambia il peso (la pasta assorbe acqua, il sugo si restringe). Pesa la pentola piena e
-        togli il peso della pentola vuota. Se lo lasci vuoto si usa la somma degli ingredienti
+        Pesa il piatto cotto, senza la pentola: la cottura cambia il peso. Se lasci vuoto, uso la somma degli ingredienti
         {somma > 0 ? ` (${formattaNumero(somma)} g)` : ''}.
       </p>
 
@@ -289,7 +288,7 @@ export function ModuloRicetta({ iniziale, onSalvato, onAnnulla }: Props) {
       )}
 
       <p class="nota">
-        Gli ingredienti salvano i valori di quando li aggiungi: se poi modifichi un alimento, la ricetta non cambia.
+        Se poi modifichi un alimento, questa ricetta non cambia.
       </p>
       <Errori errori={errori} />
       <div class="azioni">

@@ -131,8 +131,7 @@ export function Backup({ oggi, onImportato }: Props) {
     <section class="backup">
       <h2>Backup</h2>
       <p>
-        I dati sono salvati solo su questo dispositivo. Esporta un backup ogni tanto: ti servirà se cambi telefono o se
-        il browser cancella i dati.
+        I dati sono solo su questo dispositivo. Un backup ti serve se cambi telefono o il browser li cancella.
       </p>
       <p class="nota">Ultimo backup: {ultimoBackup ? formattaData(ultimoBackup) : 'mai'}</p>
       {backupDaFare(ultimoBackup, oggi, ciSonoDati) && (

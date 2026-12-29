@@ -51,8 +51,7 @@ export function PastiPreferiti() {
       <h2>Pasti preferiti</h2>
       {pasti === null ? null : pasti.length === 0 ? (
         <p class="nota">
-          Nessun pasto preferito. Nel diario, sotto un pasto, tocca “Salva come pasto preferito” per reinserirlo con un
-          tocco.
+          Nessun pasto preferito. Nel Diario tocca la stella accanto a un pasto per salvarlo.
         </p>
       ) : (
         <ul class="elenco">

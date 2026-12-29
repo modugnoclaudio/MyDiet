@@ -75,7 +75,7 @@ export function Impostazioni({ oggi }: Props) {
             onInput={(e) => setPesoObiettivo(e.currentTarget.value)}
           />
         </label>
-        <p class="nota">Facoltativi: lascia vuoto un campo per non usare quell’obiettivo. Il peso obiettivo compare nel grafico del peso, nello Storico.</p>
+        <p class="nota">Facoltativi: lascia vuoto ciò che non ti serve.</p>
         <Errori errori={errori} />
         {messaggio && (
           <p class="conferma" role="status">
@@ -100,7 +100,7 @@ export function Impostazioni({ oggi }: Props) {
 
       <section class="informazioni">
         <h2>Informazioni</h2>
-        <p>I tuoi dati restano solo su questo dispositivo, nel browser: non vengono inviati a nessun server.</p>
+        <p>Nessun dato viene inviato a un server.</p>
         <p class="fonte">Valori nutrizionali degli alimenti di base. {FONTE_ALIMENTI_BASE}</p>
       </section>
     </div>

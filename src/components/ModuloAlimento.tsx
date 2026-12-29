@@ -100,7 +100,7 @@ export function ModuloAlimento({ iniziale, onSalvato, onAnnulla }: Props) {
         <GestioneUnita
           unita={unita}
           onCambia={setUnita}
-          descrizione="Per inserire questo alimento a pezzi invece che in grammi, per esempio vasetto = 125 g o fetta = 30 g."
+          descrizione="Per non pesarlo ogni volta, per esempio: vasetto = 125 g."
         />
       </fieldset>
       {coerenza && !coerenza.coerente && (

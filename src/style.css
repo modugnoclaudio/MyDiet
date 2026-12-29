@@ -8,6 +8,8 @@
   --sfondo: #f6f7f5;
   --superficie: #ffffff;
   --bordo: #dcdfdb;
+  /* campi e pulsanti: contrasto ≥ 3:1 su superficie e sfondo */
+  --bordo-campo: #7f857f;
   --barra-vuota: #e3e7e2;
   --ombra: 0 1px 3px rgb(0 0 0 / 0.08);
   --raggio: 12px;
@@ -35,6 +37,7 @@
     --sfondo: #121412;
     --superficie: #1d201d;
     --bordo: #353a35;
+    --bordo-campo: #7a817a;
     --barra-vuota: #2d322d;
     --ombra: none;
     --grafico-entro: #2a7a3f;
@@ -49,6 +52,7 @@
 }
 
 body {
+  overflow-wrap: break-word;
   margin: 0;
   background: var(--sfondo);
 }
@@ -80,6 +84,11 @@ select {
 }
 
 /* Struttura */
+html {
+  /* chi usa la tastiera non trova l'elemento attivo sotto la barra in basso */
+  scroll-padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+}
+
 .app {
   min-height: 100dvh;
 }
@@ -108,11 +117,13 @@ select {
   flex-direction: column;
   align-items: center;
   gap: 0.15rem;
-  padding: 0.5rem 0.25rem;
+  min-width: 0;
+  padding: 0.5rem 0.125rem;
   border: 0;
   background: none;
   color: var(--testo-tenue);
-  font-size: 0.75rem;
+  /* cresce con i caratteri del telefono solo finché le quattro etichette ci stanno */
+  font-size: min(0.75rem, 3.75vw);
   cursor: pointer;
 }
 
@@ -163,7 +174,7 @@ select {
 
 .pulsante-secondario {
   background: none;
-  border-color: var(--bordo);
+  border-color: var(--bordo-campo);
   color: var(--verde);
 }
 
@@ -174,10 +185,12 @@ select {
 }
 
 .pulsante-icona {
-  width: 2.75rem;
-  height: 2.75rem;
+  flex: none;
+  /* con i caratteri ingranditi lascia spazio al testo accanto, senza scendere sotto 44 px */
+  width: min(2.75rem, 14vw);
+  height: min(2.75rem, 14vw);
   border-radius: 50%;
-  border: 1px solid var(--bordo);
+  border: 1px solid var(--bordo-campo);
   background: var(--superficie);
   font-size: 1.5rem;
   line-height: 1;
@@ -192,10 +205,23 @@ select {
 .collegamento {
   border: 0;
   background: none;
+  min-height: 2.75rem;
   padding: 0;
   color: var(--verde);
   text-decoration: underline;
   cursor: pointer;
+}
+
+/* Dentro una frase non allunga la riga: si allarga solo l'area da toccare */
+.grafico-dettaglio .collegamento {
+  position: relative;
+  min-height: 0;
+}
+
+.grafico-dettaglio .collegamento::after {
+  content: '';
+  position: absolute;
+  inset: -0.75rem -0.5rem;
 }
 
 :focus-visible {
@@ -253,6 +279,7 @@ select {
 
 .giorno-titolo {
   flex: 1;
+  min-width: 0;
   text-align: center;
 }
 
@@ -261,6 +288,7 @@ select {
 }
 
 .giorno-data {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
@@ -272,7 +300,15 @@ select {
   cursor: pointer;
 }
 
+/* L'area da toccare comprende anche il titolo sopra la data */
+.giorno-data::after {
+  content: '';
+  position: absolute;
+  inset: -1.25rem 0 0;
+}
+
 .giorno-data svg {
+  flex: none;
   width: 1rem;
   height: 1rem;
   fill: none;
@@ -282,7 +318,7 @@ select {
 
 .torna-oggi {
   display: block;
-  margin: 0.25rem auto 0;
+  margin: 0 auto;
   font-size: 0.9rem;
 }
 
@@ -296,6 +332,10 @@ select {
   margin-top: 0.75rem;
 }
 
+.torna-oggi + .riepilogo {
+  margin-top: 0;
+}
+
 .kcal-in-evidenza {
   margin: 0 0 0.4rem;
   font-size: 1.1rem;
@@ -307,7 +347,7 @@ select {
 }
 
 .superato .kcal-in-evidenza {
-  color: var(--rosso);
+  color: var(--arancio);
 }
 
 .barra {
@@ -325,7 +365,7 @@ select {
 }
 
 .superato .barra-riempimento {
-  background: var(--rosso);
+  background: var(--arancio);
 }
 
 .obiettivo-testo {
@@ -503,7 +543,7 @@ select {
 }
 
 .fuori-obiettivo {
-  color: var(--rosso);
+  color: var(--arancio);
 }
 
 .alimenti > .pulsante {
@@ -548,7 +588,7 @@ select {
   width: 100%;
   min-height: 2.75rem;
   padding: 0.5rem 0.75rem;
-  border: 1px solid var(--bordo);
+  border: 1px solid var(--bordo-campo);
   border-radius: 8px;
   background: var(--superficie);
   font-size: 1rem;
@@ -560,16 +600,22 @@ select {
 
 .campi-riga {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.75rem;
+}
+
+.campi-riga > .campo:not(.campo-quantita) {
+  flex: 1 1 8rem;
 }
 
 .campi-griglia {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.5rem), 1fr));
   gap: 0.75rem;
 }
 
 fieldset {
+  min-width: 0;
   border: 1px solid var(--bordo);
   border-radius: 8px;
   padding: 0.75rem;
@@ -583,12 +629,13 @@ legend {
 
 .azioni {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   gap: 0.75rem;
 }
 
 .azioni > * {
-  flex: 1;
+  flex: 1 1 7rem;
 }
 
 /* Restano visibili in fondo alla finestra anche con la tastiera aperta */
@@ -724,6 +771,7 @@ legend {
 /* I pulsanti sono più alti delle due righe di testo: l'elenco non si sposta quando compare l'esito */
 .dialogo-piede {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem;
   line-height: 1.3;
@@ -736,7 +784,7 @@ legend {
 }
 
 .esito {
-  flex: 1;
+  flex: 1 1 6rem;
   min-width: 0;
 }
 
@@ -788,8 +836,6 @@ legend {
 }
 
 .pulsante-icona.piccolo {
-  width: 2.25rem;
-  height: 2.25rem;
   font-size: 1.2rem;
 }
 
@@ -809,6 +855,7 @@ legend {
 
 .riga-con-azione .riga {
   flex: 1;
+  min-width: 0;
 }
 
 .riga.statica {
@@ -868,14 +915,14 @@ legend {
 
 .segmenti {
   display: flex;
-  border: 1px solid var(--bordo);
+  border: 1px solid var(--bordo-campo);
   border-radius: 999px;
   padding: 2px;
 }
 
 .segmenti button {
   flex: 1;
-  min-height: 2.5rem;
+  min-height: 2.75rem;
   border: 0;
   border-radius: 999px;
   background: none;
@@ -1060,7 +1107,7 @@ legend {
 
 .statistiche {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
   gap: 0.5rem;
   margin-top: 0.5rem;
 }
@@ -1089,6 +1136,8 @@ legend {
 }
 
 .tabella-andamento summary {
+  min-height: 2.75rem;
+  padding: 0.65rem 0;
   cursor: pointer;
   color: var(--verde);
 }
@@ -1114,4 +1163,79 @@ legend {
 
 .titolo-sezione {
   margin: 0 0 0.5rem;
+}
+
+/* Caratteri molto ingranditi (l'unità `em` li segue): una sola colonna, senza scorrimento orizzontale */
+@media (max-width: 17em) {
+  .contenuto {
+    padding-inline: 0.5rem;
+  }
+
+  h1 {
+    font-size: 1.2rem;
+  }
+
+  fieldset {
+    padding: 0.5rem;
+  }
+
+  .pulsante,
+  .pulsante-secondario,
+  .pulsante-pericolo {
+    max-width: 100%;
+    padding-inline: 0.5rem;
+  }
+
+  .riga-nome,
+  .sottotitolo {
+    overflow-wrap: anywhere;
+  }
+
+  .giorno-data {
+    padding-inline: 0;
+  }
+
+  .giorno-data svg {
+    display: none;
+  }
+
+  .andamento {
+    padding-inline: 0.5rem;
+  }
+
+  .segmenti {
+    flex-direction: column;
+    border-radius: var(--raggio);
+  }
+
+  /* La data completa non ci sta: scorre la tabella, non la pagina */
+  .tabella-andamento {
+    overflow-x: auto;
+  }
+
+  .riga,
+  .pasto .riga,
+  .peso-giorno .riga {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'nome' 'dettaglio' 'kcal';
+  }
+
+  .pasto-testata {
+    flex-wrap: wrap;
+  }
+
+  .pasto-kcal {
+    order: 1;
+    flex-basis: 100%;
+    margin: 0 0 0.35rem;
+  }
+
+  .pasto-azione.aggiungi {
+    margin-left: auto;
+  }
+
+  /* Coprirebbero i campi */
+  .azioni.fisse {
+    position: static;
+  }
 }
