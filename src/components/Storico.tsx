@@ -64,42 +64,46 @@ export function Storico({ oggi, onApriGiorno }: Props) {
   const inPiu = Math.min(GIORNI_IN_PIU, date.length - (giorni?.length ?? 0));
   return (
     <div class="storico">
-      <h1>Storico</h1>
+      <header class="testata">
+        <h1>Storico</h1>
+      </header>
       <Andamento oggi={oggi} onApriGiorno={onApriGiorno} />
       <AndamentoPeso oggi={oggi} />
-      <h2 class="titolo-sezione">Giorni registrati</h2>
-      {giorni === null ? (
-        <p class="nota">Caricamento…</p>
-      ) : giorni.length === 0 ? (
-        <p class="nota">Il diario è ancora vuoto.</p>
-      ) : (
-        <>
-          <ul class="elenco" ref={elenco}>
-            {giorni.map(({ data, kcal }) => {
-              const oltre = superaObiettivo(kcal, obiettivo, data === oggi);
-              return (
-                <li key={data}>
-                  <button type="button" class="riga" onClick={() => onApriGiorno(data)}>
-                    <span class="riga-nome">{etichettaGiorno(data, oggi, ieri)}</span>
-                    {(oltre !== null || data === oggi) && (
-                      <span class={`riga-dettaglio${oltre ? ' fuori-obiettivo' : ''}`}>
-                        {oltre && <span aria-hidden="true">▲ </span>}
-                        {oltre ? 'Oltre l’obiettivo' : oltre === false ? 'Entro l’obiettivo' : 'In corso'}
-                      </span>
-                    )}
-                    <span class="riga-kcal">{formattaNumero(kcal)} kcal</span>
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-          {inPiu > 0 && (
-            <button type="button" class="pulsante-secondario mostra-altri" onClick={() => void mostraAltri(giorni)}>
-              {inPiu === 1 ? 'Mostra un altro giorno' : `Mostra altri ${inPiu} giorni`}
-            </button>
-          )}
-        </>
-      )}
+      <section class="foglio ultimo" aria-labelledby="titolo-giorni">
+        <h2 class="titolo-sezione" id="titolo-giorni">Giorni registrati</h2>
+        {giorni === null ? (
+          <p class="nota">Caricamento…</p>
+        ) : giorni.length === 0 ? (
+          <p class="nota">Il diario è ancora vuoto.</p>
+        ) : (
+          <>
+            <ul class="elenco" ref={elenco}>
+              {giorni.map(({ data, kcal }) => {
+                const oltre = superaObiettivo(kcal, obiettivo, data === oggi);
+                return (
+                  <li key={data}>
+                    <button type="button" class="riga" onClick={() => onApriGiorno(data)}>
+                      <span class="riga-nome">{etichettaGiorno(data, oggi, ieri)}</span>
+                      {(oltre !== null || data === oggi) && (
+                        <span class={`riga-dettaglio${oltre ? ' fuori-obiettivo' : ''}`}>
+                          {oltre && <span aria-hidden="true">▲ </span>}
+                          {oltre ? 'Oltre l’obiettivo' : oltre === false ? 'Entro l’obiettivo' : 'In corso'}
+                        </span>
+                      )}
+                      <span class="riga-kcal">{formattaNumero(kcal)} kcal</span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+            {inPiu > 0 && (
+              <button type="button" class="pulsante-secondario mostra-altri" onClick={() => void mostraAltri(giorni)}>
+                {inPiu === 1 ? 'Mostra un altro giorno' : `Mostra altri ${inPiu} giorni`}
+              </button>
+            )}
+          </>
+        )}
+      </section>
     </div>
   );
 }

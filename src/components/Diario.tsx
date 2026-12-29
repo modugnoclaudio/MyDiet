@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from 'preact/hooks';
 import { spostaGiorni } from '../lib/date';
-import { totaleVoci } from '../lib/diario';
 import { etichettaGiorno, formattaData, formattaNumero } from '../lib/formato';
 import { PASTI, type Impostazioni, type Pasto, type Pesata, type VoceDiario } from '../lib/tipi';
 import { leggiVociDelGiorno } from '../db/diario';
 import { leggiImpostazioni } from '../db/impostazioni';
 import { leggiPesata } from '../db/peso';
 import { AggiungiVoce } from './AggiungiVoce';
+import { Freccia } from './Freccia';
 import { ModificaPeso } from './ModificaPeso';
 import { ModificaVoce } from './ModificaVoce';
 import { RiepilogoGiorno } from './RiepilogoGiorno';
@@ -32,19 +32,23 @@ export function Diario({ data, oggi, onCambiaData }: Props) {
   const sceltaData = useRef<HTMLInputElement>(null);
   const titolo = etichettaGiorno(data, oggi, spostaGiorni(oggi, -1));
 
+  const richiesta = useRef(0);
   const carica = useCallback(async () => {
+    const questa = ++richiesta.current;
     const [vociGiorno, impostazioniSalvate, pesataGiorno] = await Promise.all([
       leggiVociDelGiorno(data),
       leggiImpostazioni(),
       leggiPesata(data),
     ]);
+    // Nel frattempo è stato scelto un altro giorno: questi dati non servono più.
+    if (questa !== richiesta.current) return;
     setVoci(vociGiorno);
     setImpostazioni(impostazioniSalvate);
     setPesata(pesataGiorno);
   }, [data]);
 
   useEffect(() => {
-    setVoci(null);
+    // Le voci del giorno prima restano finché non arrivano le nuove: la pagina non lampeggia.
     void carica();
   }, [carica]);
 
@@ -57,68 +61,69 @@ export function Diario({ data, oggi, onCambiaData }: Props) {
 
   return (
     <div class="diario">
-      <nav class="giorno" aria-label="Giorno">
-        <button type="button" class="pulsante-icona" aria-label="Giorno precedente" onClick={() => onCambiaData(spostaGiorni(data, -1))}>
-          ‹
-        </button>
-        <div class="giorno-titolo">
-          <h1>{titolo}</h1>
+      <header class="testata">
+        <nav class="giorno" aria-label="Giorno">
+          <button type="button" class="pulsante-icona" aria-label="Giorno precedente" onClick={() => onCambiaData(spostaGiorni(data, -1))}>
+            <Freccia verso="indietro" />
+          </button>
+          <div class="giorno-titolo">
+            <h1>{titolo}</h1>
+            <button
+              type="button"
+              class="giorno-data"
+              onClick={() => {
+                const campo = sceltaData.current;
+                if (!campo) return;
+                if (typeof campo.showPicker === 'function') campo.showPicker();
+                else campo.focus();
+              }}
+            >
+              {titolo === 'Oggi' || titolo === 'Ieri' ? formattaData(data) : 'Cambia data'}
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 5h16v15H4zM8 3v4M16 3v4M4 10h16" />
+              </svg>
+            </button>
+            <input
+              ref={sceltaData}
+              type="date"
+              class="visivamente-nascosto"
+              aria-label="Scegli la data"
+              tabIndex={-1}
+              value={data}
+              max={oggi}
+              onChange={(e) => e.currentTarget.value && onCambiaData(e.currentTarget.value)}
+            />
+          </div>
           <button
             type="button"
-            class="giorno-data"
-            onClick={() => {
-              const campo = sceltaData.current;
-              if (!campo) return;
-              if (typeof campo.showPicker === 'function') campo.showPicker();
-              else campo.focus();
-            }}
+            class="pulsante-icona"
+            aria-label="Giorno successivo"
+            disabled={data >= oggi}
+            onClick={() => onCambiaData(spostaGiorni(data, 1))}
           >
-            {titolo === 'Oggi' || titolo === 'Ieri' ? formattaData(data) : 'Cambia data'}
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M4 5h16v15H4zM8 3v4M16 3v4M4 10h16" />
-            </svg>
+            <Freccia verso="avanti" />
           </button>
-          <input
-            ref={sceltaData}
-            type="date"
-            class="visivamente-nascosto"
-            aria-label="Scegli la data"
-            tabIndex={-1}
-            value={data}
-            max={oggi}
-            onChange={(e) => e.currentTarget.value && onCambiaData(e.currentTarget.value)}
-          />
-        </div>
-        <button
-          type="button"
-          class="pulsante-icona"
-          aria-label="Giorno successivo"
-          disabled={data >= oggi}
-          onClick={() => onCambiaData(spostaGiorni(data, 1))}
-        >
-          ›
-        </button>
-      </nav>
-      {data !== oggi && (
-        <button type="button" class="collegamento torna-oggi" onClick={() => onCambiaData(oggi)}>
-          Torna a oggi
-        </button>
-      )}
+        </nav>
+        {data !== oggi && (
+          <button type="button" class="collegamento torna-oggi" onClick={() => onCambiaData(oggi)}>
+            Torna a oggi
+          </button>
+        )}
 
-      {voci === null || impostazioni === null ? (
-        <p class="nota">Caricamento…</p>
-      ) : (
+        {voci === null || impostazioni === null ? (
+          <p class="nota">Caricamento…</p>
+        ) : (
+          <RiepilogoGiorno voci={voci} obiettivoKcal={impostazioni.obiettivoKcal} passato={data < oggi} />
+        )}
+        {messaggio && (
+          <p class="conferma" role="status">
+            {messaggio}
+          </p>
+        )}
+      </header>
+
+      {voci !== null && (
         <>
-          <RiepilogoGiorno
-            totale={totaleVoci(voci)}
-            obiettivoKcal={impostazioni.obiettivoKcal}
-            passato={data < oggi}
-          />
-          {messaggio && (
-            <p class="conferma" role="status">
-              {messaggio}
-            </p>
-          )}
           <div class="pasti">
             {PASTI.map((pasto) => (
               <SezionePasto
@@ -134,10 +139,10 @@ export function Diario({ data, oggi, onCambiaData }: Props) {
               />
             ))}
           </div>
-          <section class="peso-giorno" aria-label="Peso">
+          <section class="peso-giorno foglio ultimo" aria-label="Peso">
             <button type="button" class="riga" onClick={() => setModificaPeso(true)}>
               <span class="riga-nome">Peso</span>
-              <span class="riga-kcal">{pesata ? `${formattaNumero(pesata.kg, 2)} kg` : '+ Registra il peso'}</span>
+              <span class="riga-kcal">{pesata ? `${formattaNumero(pesata.kg, 2)} kg` : 'Registra il peso'}</span>
             </button>
           </section>
         </>
@@ -177,6 +182,7 @@ export function Diario({ data, oggi, onCambiaData }: Props) {
       {inModifica && (
         <ModificaVoce
           voce={inModifica}
+          vociDelGiorno={voci ?? []}
           onChiudi={chiudiModifica}
           onModificata={() => {
             setInModifica(null);

@@ -1,5 +1,7 @@
 # MyDiet
 
+<img src="public/icon.svg" alt="Icona di MyDiet: una bilancia da cucina" width="96">
+
 **Diario alimentare per il telefono: registra cosa mangi e calcola calorie e macronutrienti, senza account e senza server.**
 
 [![Deploy su GitHub Pages](https://github.com/modugnoclaudio/MyDiet/actions/workflows/deploy.yml/badge.svg)](https://github.com/modugnoclaudio/MyDiet/actions/workflows/deploy.yml)
@@ -37,7 +39,7 @@ Gli aggiornamenti arrivano da soli: basta chiudere e riaprire l'app.
 | Funzione | Descrizione |
 |---|---|
 | **Diario giornaliero** | Alimenti divisi per pasto (colazione, pranzo, cena, spuntino), con i totali di kcal, carboidrati, proteine, grassi e fibre per pasto e per giorno |
-| **Obiettivo di kcal** | Obiettivo giornaliero impostabile, con barra di avanzamento e kcal rimanenti |
+| **Obiettivo di kcal** | Obiettivo giornaliero impostabile, con kcal rimanenti e barra di avanzamento divisa per pasto |
 | **Alimenti di base** | 616 alimenti dalle tabelle CREA (frutta, verdura, legumi, cereali, carne, pesce, uova, latte e yogurt, oli), con controllo di coerenza dei valori |
 | **Alimenti personali** | Nome, marca facoltativa e valori per 100 g dall'etichetta; l'app avvisa se le kcal non tornano con i nutrienti |
 | **Ricette** | Piatti fatti in casa: inserisci gli ingredienti e il peso del piatto cotto, l'app calcola i valori per 100 g e per porzione |
@@ -153,4 +155,5 @@ La licenza MIT riguarda solo il codice. I valori nutrizionali degli alimenti di 
 ## Crediti
 
 - Valori nutrizionali degli alimenti di base. **Fonte: CREA Centro di ricerca Alimenti e Nutrizione – [www.alimentinutrizione.it](https://www.alimentinutrizione.it)**
+- Carattere [Gabarito](https://github.com/naipefoundry/gabarito), con licenza SIL Open Font License 1.1 ([testo](src/fonts/OFL.txt)).
 - Realizzata con [Vite](https://vite.dev/), [Preact](https://preactjs.com/), [idb](https://github.com/jakearchibald/idb) e [vite-plugin-pwa](https://vite-pwa-org.netlify.app/).

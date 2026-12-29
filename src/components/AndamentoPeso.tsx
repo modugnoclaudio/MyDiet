@@ -13,6 +13,7 @@ import {
 } from '../lib/peso';
 import { leggiImpostazioni } from '../db/impostazioni';
 import { leggiPesata, leggiPesateTraDate } from '../db/peso';
+import { Freccia } from './Freccia';
 import { GraficoPeso } from './GraficoPeso';
 import { ModificaPeso } from './ModificaPeso';
 
@@ -61,7 +62,7 @@ export function AndamentoPeso({ oggi }: Props) {
   const kgDel = (data: string) => (data === oggi ? dati?.kgOggi : riepilogo?.pesate.find((p) => p.data === data)?.kg);
 
   return (
-    <section class="andamento andamento-peso" aria-labelledby="titolo-peso">
+    <section class="andamento andamento-peso foglio tenue" aria-labelledby="titolo-peso">
       <h2 id="titolo-peso">Peso</h2>
       <div class="segmenti" role="group" aria-label="Periodo del peso">
         {(['mese', 'trimestre', 'anno'] as const).map((tipo) => (
@@ -78,7 +79,7 @@ export function AndamentoPeso({ oggi }: Props) {
           aria-label="Periodo precedente"
           onClick={() => setPeriodo(spostaPeriodoPeso(periodo, -1))}
         >
-          ‹
+          <Freccia verso="indietro" />
         </button>
         <h3 class="giorno-titolo">{etichettaPeriodoPeso(periodo)}</h3>
         <button
@@ -88,7 +89,7 @@ export function AndamentoPeso({ oggi }: Props) {
           disabled={periodo.fine >= oggi}
           onClick={() => setPeriodo(spostaPeriodoPeso(periodo, 1))}
         >
-          ›
+          <Freccia verso="avanti" />
         </button>
       </nav>
 

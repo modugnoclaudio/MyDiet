@@ -11,6 +11,7 @@ import {
 import { formattaData, formattaNumero } from '../lib/formato';
 import { leggiVociTraDate } from '../db/diario';
 import { leggiImpostazioni } from '../db/impostazioni';
+import { Freccia } from './Freccia';
 import { GraficoKcal } from './GraficoKcal';
 import { Nutrienti } from './Nutrienti';
 
@@ -50,7 +51,7 @@ export function Andamento({ oggi, onApriGiorno }: Props) {
   const giornoScelto = riepilogo?.giorni.find((g) => g.data === selezionato);
 
   return (
-    <section class="andamento" aria-label="Andamento">
+    <section class="andamento foglio" aria-label="Andamento">
       <div class="segmenti" role="group" aria-label="Periodo">
         {(['settimana', 'mese'] as const).map((tipo) => (
           <button key={tipo} type="button" aria-pressed={periodo.tipo === tipo} onClick={() => cambiaTipo(tipo)}>
@@ -61,7 +62,7 @@ export function Andamento({ oggi, onApriGiorno }: Props) {
 
       <nav class="giorno" aria-label="Periodo precedente o successivo">
         <button type="button" class="pulsante-icona" aria-label="Periodo precedente" onClick={() => setPeriodo(spostaPeriodo(periodo, -1))}>
-          ‹
+          <Freccia verso="indietro" />
         </button>
         <h2 class="giorno-titolo">{etichettaPeriodo(periodo)}</h2>
         <button
@@ -71,7 +72,7 @@ export function Andamento({ oggi, onApriGiorno }: Props) {
           disabled={periodo.fine >= oggi}
           onClick={() => setPeriodo(spostaPeriodo(periodo, 1))}
         >
-          ›
+          <Freccia verso="avanti" />
         </button>
       </nav>
 

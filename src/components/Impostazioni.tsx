@@ -51,8 +51,10 @@ export function Impostazioni({ oggi }: Props) {
 
   return (
     <div class="impostazioni">
-      <h1>Impostazioni</h1>
-      <form class="modulo" onSubmit={salva} noValidate>
+      <header class="testata">
+        <h1>Impostazioni</h1>
+      </header>
+      <form class="modulo foglio" aria-label="Obiettivi" onSubmit={salva} noValidate>
         <label class="campo">
           <span>Obiettivo giornaliero (kcal)</span>
           <input
@@ -98,7 +100,7 @@ export function Impostazioni({ oggi }: Props) {
         }}
       />
 
-      <section class="informazioni">
+      <section class="informazioni foglio ultimo">
         <h2>Informazioni</h2>
         <p>Nessun dato viene inviato a un server.</p>
         <p class="fonte">Valori nutrizionali degli alimenti di base. {FONTE_ALIMENTI_BASE}</p>

@@ -1,7 +1,7 @@
 import { nomeCompleto } from '../lib/alimenti';
 import { totaleVoci, valoriVoce } from '../lib/diario';
 import { formattaNumero } from '../lib/formato';
-import { ETICHETTE_PASTI, type Pasto, type VoceDiario } from '../lib/tipi';
+import { ETICHETTE_PASTI, PASTI, type Pasto, type VoceDiario } from '../lib/tipi';
 import { descriviMisura } from '../lib/unita';
 
 interface Props {
@@ -18,7 +18,7 @@ export function SezionePasto({ pasto, voci, onAggiungi, onModifica, onSalvaPrefe
   const vuoto = voci.length === 0;
 
   return (
-    <section class={`pasto${vuoto ? ' vuoto' : ''}`} aria-label={etichetta}>
+    <section class={`pasto fascia-${PASTI.indexOf(pasto) + 1}${vuoto ? ' vuoto' : ''}`} aria-label={etichetta}>
       <header class="pasto-testata">
         <h2>{etichetta}</h2>
         {!vuoto && (

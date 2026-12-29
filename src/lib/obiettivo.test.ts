@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { avanzamentoObiettivo } from './obiettivo';
+import { avanzamentoObiettivo, segmentiBarra } from './obiettivo';
 
 describe('avanzamentoObiettivo', () => {
   it('calcola percentuale e kcal rimanenti sotto l’obiettivo', () => {
@@ -40,5 +40,21 @@ describe('avanzamentoObiettivo', () => {
     expect(avanzamentoObiettivo(500, 0)).toBeNull();
     expect(avanzamentoObiettivo(500, -100)).toBeNull();
     expect(avanzamentoObiettivo(500, Number.NaN)).toBeNull();
+  });
+});
+
+describe('segmentiBarra', () => {
+  it('sotto l’obiettivo ogni pasto occupa la sua parte dell’obiettivo', () => {
+    expect(segmentiBarra([500, 700, 0, 100], 2000)).toEqual([25, 35, 0, 5]);
+  });
+
+  it('oltre l’obiettivo i pasti si dividono tutta la barra', () => {
+    expect(segmentiBarra([1000, 1000, 1500, 500], 2000)).toEqual([25, 25, 37.5, 12.5]);
+  });
+
+  it('senza voci, o con valori non validi, i segmenti sono vuoti', () => {
+    expect(segmentiBarra([0, 0, 0, 0], 2000)).toEqual([0, 0, 0, 0]);
+    expect(segmentiBarra([Number.NaN, -5, 500, 0], 2000)).toEqual([0, 0, 25, 0]);
+    expect(segmentiBarra([0], 0)).toEqual([0]);
   });
 });

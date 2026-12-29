@@ -1,26 +1,66 @@
+/* Gabarito (SIL Open Font License, vedi src/fonts/OFL.txt): inclusa nell'app, nessuna richiesta ad altri siti */
+@font-face {
+  font-family: 'Gabarito';
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url('./fonts/gabarito-latin.woff2') format('woff2');
+}
+
 :root {
-  --verde: #2e7d32;
-  --verde-scuro: #1b5e20;
-  --rosso: #c62828;
-  --arancio: #9a5b00;
-  --testo: #1b1b1b;
-  --testo-tenue: #5f6368;
-  --sfondo: #f6f7f5;
+  --verde: #13684f;
+  --su-verde: #ffffff;
+  --rosso: #b3261e;
+  --su-rosso: #ffffff;
+  --arancio: #8f5200;
+  --testo: #10302a;
+  --testo-tenue: #4e665f;
+  /* fogli bianchi e fogli tenui si alternano; --rilievo è l'altro tono, per i riquadri dentro un foglio */
   --superficie: #ffffff;
-  --bordo: #dcdfdb;
+  --sfondo: #edf5f1;
+  --piano: var(--superficie);
+  --rilievo: var(--sfondo);
+  --bordo: #d5e0db;
   /* campi e pulsanti: contrasto ≥ 3:1 su superficie e sfondo */
-  --bordo-campo: #7f857f;
-  --barra-vuota: #e3e7e2;
-  --ombra: 0 1px 3px rgb(0 0 0 / 0.08);
-  --raggio: 12px;
-  /* Grafici: coppie verificate con lo strumento CVD (verde/ambra, ΔE ≥ 8) */
-  --grafico-entro: #1e6f3a;
-  --grafico-oltre: #e8870a;
-  /* linea e punti del grafico del peso: contrasto ≥ 3:1 sulla superficie (6,2:1 in chiaro) */
-  --grafico-linea: #1e6f3a;
+  --bordo-campo: #73867e;
+  --attivo: #dcebe4;
+  --raggio: 0.75rem;
+  --raggio-foglio: 1.125rem;
+  --velo: rgb(9 35 28 / 0.6);
+  /* Testata verde di ogni sezione */
+  --testata: #13684f;
+  --testata-testo: #ffffff;
+  --testata-tenue: #d9ece4;
+  --testata-oltre: #ffd08a;
+  --testata-traccia: #0d4c39;
+  /* Fasce dei pasti, dalla colazione allo spuntino: verdi sempre più chiari (in scuro, sempre più scuri) */
+  --fascia-1: #86bba7;
+  --fascia-1-testo: #0e2b25;
+  --fascia-1-tenue: #143b32;
+  --fascia-2: #aed3c5;
+  --fascia-2-testo: #10302a;
+  --fascia-2-tenue: #2a4b42;
+  --fascia-3: #d2e7de;
+  --fascia-3-testo: #10302a;
+  --fascia-3-tenue: #3f5a52;
+  --fascia-4: #edf5f1;
+  --fascia-4-testo: #10302a;
+  --fascia-4-tenue: #4e665f;
+  /* Pasti nella barra dell'obiettivo: toni alternati, contrasto ≥ 3:1 sulla traccia */
+  --barra-1: #86bba7;
+  --barra-2: #c4e0d5;
+  --barra-3: #a3cdbd;
+  --barra-4: #edf5f1;
+  /* Grafici: coppie verificate per il daltonismo (verde/ambra, ΔE ≥ 8) */
+  --grafico-entro: #13684f;
+  --grafico-oltre: #d67400;
+  /* linea e punti del grafico del peso: contrasto ≥ 3:1 su superficie e sfondo */
+  --grafico-linea: #13684f;
   color-scheme: light dark;
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  line-height: 1.45;
+  font-family: 'Gabarito', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  /* il carattere di riserva ha le stesse proporzioni: il testo non si sposta quando arriva Gabarito */
+  font-size-adjust: from-font;
+  line-height: 1.4;
   color: var(--testo);
   background: var(--sfondo);
   -webkit-text-size-adjust: 100%;
@@ -28,22 +68,42 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --verde: #66bb6a;
-    --verde-scuro: #81c784;
-    --rosso: #ef7070;
+    --verde: #8fd6bc;
+    --su-verde: #0a2a20;
+    --rosso: #f2938c;
+    --su-rosso: #3b0a07;
     --arancio: #f0b458;
-    --testo: #ececec;
-    --testo-tenue: #a8adb3;
-    --sfondo: #121412;
-    --superficie: #1d201d;
-    --bordo: #353a35;
-    --bordo-campo: #7a817a;
-    --barra-vuota: #2d322d;
-    --ombra: none;
-    --grafico-entro: #2a7a3f;
-    --grafico-oltre: #d07f12;
-    /* 6,0:1 sulla superficie scura */
-    --grafico-linea: #4caf6a;
+    --testo: #e7f1ed;
+    --testo-tenue: #a7bbb3;
+    --superficie: #0d1814;
+    --sfondo: #12211b;
+    --bordo: #263a33;
+    --bordo-campo: #6f857c;
+    --attivo: #173a2f;
+    --velo: rgb(0 0 0 / 0.65);
+    --testata: #0a3528;
+    --testata-tenue: #b9d6ca;
+    --testata-oltre: #ffc870;
+    --testata-traccia: #06231a;
+    --fascia-1: #226150;
+    --fascia-1-testo: #f0f8f5;
+    --fascia-1-tenue: #c6e0d6;
+    --fascia-2: #1b4c3f;
+    --fascia-2-testo: #ebf5f1;
+    --fascia-2-tenue: #b9d3c9;
+    --fascia-3: #163a31;
+    --fascia-3-testo: #e7f1ed;
+    --fascia-3-tenue: #adc6bc;
+    --fascia-4: #122b24;
+    --fascia-4-testo: #e7f1ed;
+    --fascia-4-tenue: #a7bbb3;
+    --barra-1: #8fd6bc;
+    --barra-2: #5fae93;
+    --barra-3: #8fd6bc;
+    --barra-4: #5fae93;
+    --grafico-entro: #2f8a6c;
+    --grafico-oltre: #e09a35;
+    --grafico-linea: #5fae93;
   }
 }
 
@@ -57,13 +117,22 @@ body {
   background: var(--sfondo);
 }
 
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
 h1 {
-  font-size: 1.35rem;
-  margin: 0 0 0.75rem;
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin: 0;
 }
 
 h2 {
-  font-size: 1.05rem;
+  font-size: 1.3rem;
+  font-weight: 700;
   margin: 0;
 }
 
@@ -93,10 +162,55 @@ html {
   min-height: 100dvh;
 }
 
+/* Ogni sezione è una colonna: la testata verde e, sotto, fogli con i bordi arrotondati che la coprono in parte */
 .contenuto {
+  display: flex;
   max-width: 40rem;
+  min-height: 100dvh;
   margin: 0 auto;
-  padding: 1rem 1rem calc(5rem + env(safe-area-inset-bottom));
+}
+
+.contenuto > * {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.testata {
+  --fuoco: currentColor;
+  padding: 0.75rem 1rem calc(0.9rem + var(--raggio-foglio));
+  background: var(--testata);
+  color: var(--testata-testo);
+}
+
+.testata :is(.nota, .collegamento, .conferma) {
+  color: var(--testata-tenue);
+}
+
+.testata .nota {
+  margin: 0.25rem 0 0;
+}
+
+.foglio {
+  --piano: var(--superficie);
+  --rilievo: var(--sfondo);
+  position: relative;
+  margin-top: calc(-1 * var(--raggio-foglio));
+  padding: 1.25rem 1rem calc(1.25rem + var(--raggio-foglio));
+  border-radius: var(--raggio-foglio) var(--raggio-foglio) 0 0;
+  background: var(--piano);
+}
+
+.foglio.tenue {
+  --piano: var(--sfondo);
+  --rilievo: var(--superficie);
+}
+
+/* L'ultimo foglio arriva in fondo alla pagina e lascia spazio alla barra delle sezioni */
+.foglio.ultimo {
+  flex: 1;
+  padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
 }
 
 .navigazione {
@@ -105,8 +219,9 @@ html {
   display: flex;
   justify-content: center;
   background: var(--superficie);
+  gap: 0.25rem;
   border-top: 1px solid var(--bordo);
-  padding-bottom: env(safe-area-inset-bottom);
+  padding: 0.25rem 0.5rem calc(0.25rem + env(safe-area-inset-bottom));
   z-index: 10;
 }
 
@@ -118,18 +233,20 @@ html {
   align-items: center;
   gap: 0.15rem;
   min-width: 0;
-  padding: 0.5rem 0.125rem;
+  padding: 0.4rem 0.125rem;
   border: 0;
+  border-radius: var(--raggio);
   background: none;
   color: var(--testo-tenue);
   /* cresce con i caratteri del telefono solo finché le quattro etichette ci stanno */
-  font-size: min(0.75rem, 3.75vw);
+  font-size: min(0.8rem, 3.75vw);
   cursor: pointer;
 }
 
 .navigazione button[aria-current='page'] {
+  background: var(--attivo);
   color: var(--verde);
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .navigazione svg {
@@ -145,13 +262,14 @@ html {
 /* Pulsanti */
 .pulsante,
 .pulsante-secondario,
-.pulsante-pericolo {
+.pulsante-pericolo,
+.pulsante-elimina {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-height: 2.75rem;
   padding: 0.5rem 1rem;
-  border-radius: 999px;
+  border-radius: var(--raggio);
   border: 1px solid transparent;
   cursor: pointer;
   font-weight: 600;
@@ -159,13 +277,7 @@ html {
 
 .pulsante {
   background: var(--verde);
-  color: #fff;
-}
-
-@media (prefers-color-scheme: dark) {
-  .pulsante {
-    color: #0d1a0d;
-  }
+  color: var(--su-verde);
 }
 
 .pulsante:disabled {
@@ -184,6 +296,12 @@ html {
   color: var(--rosso);
 }
 
+/* Conferma di un'azione che non si può annullare */
+.pulsante-elimina {
+  background: var(--rosso);
+  color: var(--su-rosso);
+}
+
 .pulsante-icona {
   flex: none;
   /* con i caratteri ingranditi lascia spazio al testo accanto, senza scendere sotto 44 px */
@@ -191,7 +309,7 @@ html {
   height: min(2.75rem, 14vw);
   border-radius: 50%;
   border: 1px solid var(--bordo-campo);
-  background: var(--superficie);
+  background: none;
   font-size: 1.5rem;
   line-height: 1;
   cursor: pointer;
@@ -200,6 +318,24 @@ html {
 .pulsante-icona:disabled {
   opacity: 0.35;
   cursor: default;
+}
+
+/* Frecce per cambiare giorno o periodo */
+.giorno .pulsante-icona {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+}
+
+.giorno .pulsante-icona svg {
+  width: 1.6rem;
+  height: 1.6rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .collegamento {
@@ -225,15 +361,16 @@ html {
 }
 
 :focus-visible {
-  outline: 3px solid var(--verde);
+  outline: 3px solid var(--fuoco, var(--verde));
   outline-offset: 2px;
 }
 
 /* Testi */
 .nota {
   color: var(--testo-tenue);
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   margin: 0.5rem 0;
+  text-wrap: pretty;
 }
 
 .fonte {
@@ -249,7 +386,7 @@ html {
 .errori {
   margin: 0.5rem 0;
   padding: 0.5rem 0.75rem 0.5rem 1.75rem;
-  border-radius: 8px;
+  border-radius: 0.5rem;
   background: color-mix(in srgb, var(--rosso) 12%, transparent);
   color: var(--rosso);
   font-size: 0.9rem;
@@ -258,7 +395,7 @@ html {
 .avviso {
   margin: 0.5rem 0;
   padding: 0.5rem 0.75rem;
-  border-radius: 8px;
+  border-radius: 0.5rem;
   background: color-mix(in srgb, var(--arancio) 14%, transparent);
   color: var(--arancio);
   font-size: 0.9rem;
@@ -267,7 +404,7 @@ html {
 .conferma {
   color: var(--verde);
   font-weight: 600;
-  margin: 0.5rem 0;
+  margin: 0.5rem 0 0;
 }
 
 /* Diario */
@@ -283,10 +420,6 @@ html {
   text-align: center;
 }
 
-.giorno-titolo h1 {
-  margin: 0;
-}
-
 .giorno-data {
   position: relative;
   display: inline-flex;
@@ -294,9 +427,9 @@ html {
   gap: 0.35rem;
   border: 0;
   background: none;
-  padding: 0.25rem 0.5rem;
-  color: var(--testo-tenue);
-  font-size: 0.85rem;
+  padding: 0.15rem 0.5rem;
+  color: inherit;
+  font-size: 0.95rem;
   cursor: pointer;
 }
 
@@ -319,53 +452,71 @@ html {
 .torna-oggi {
   display: block;
   margin: 0 auto;
-  font-size: 0.9rem;
 }
 
-.riepilogo,
-.pasti {
-  background: var(--superficie);
-  border: 1px solid var(--bordo);
-  border-radius: var(--raggio);
-  box-shadow: var(--ombra);
-  padding: 0.75rem 1rem;
-  margin-top: 0.75rem;
+.diario .testata {
+  padding-top: 0.4rem;
 }
 
-.torna-oggi + .riepilogo {
-  margin-top: 0;
+.riepilogo {
+  margin-top: 0.4rem;
 }
 
 .kcal-in-evidenza {
-  margin: 0 0 0.4rem;
-  font-size: 1.1rem;
-  line-height: 1.2;
+  margin: 0 0 0.35rem;
+  font-size: 1.3rem;
+  line-height: 1;
 }
 
 .kcal-in-evidenza strong {
-  font-size: 2.2rem;
+  font-size: 3.4rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
 
 .superato .kcal-in-evidenza {
-  color: var(--arancio);
+  color: var(--testata-oltre);
 }
 
 .barra {
-  height: 0.8rem;
+  display: flex;
+  height: 1.1rem;
   border-radius: 999px;
-  background: var(--barra-vuota);
+  background: var(--testata-traccia);
   overflow: hidden;
 }
 
-.barra-riempimento {
-  height: 100%;
-  background: var(--verde);
-  border-radius: inherit;
+/* Una parte per pasto, con il tono della sua fascia; una linea le separa */
+.barra-pasto {
+  flex: none;
+  border-right: 2px solid var(--testata-traccia);
   transition: width 0.3s ease;
 }
 
-.superato .barra-riempimento {
-  background: var(--arancio);
+.barra-pasto-1 {
+  background: var(--barra-1);
+}
+
+.barra-pasto-2 {
+  background: var(--barra-2);
+}
+
+.barra-pasto-3 {
+  background: var(--barra-3);
+}
+
+.barra-pasto-4 {
+  background: var(--barra-4);
+}
+
+.superato .barra-pasto {
+  background: var(--testata-oltre);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .barra-pasto {
+    transition: none;
+  }
 }
 
 .obiettivo-testo {
@@ -374,8 +525,8 @@ html {
   justify-content: space-between;
   gap: 0.25rem 1rem;
   margin: 0.4rem 0 0;
-  font-size: 0.9rem;
-  color: var(--testo-tenue);
+  font-size: 0.95rem;
+  color: var(--testata-tenue);
 }
 
 /* Una sola riga anche a 320 px; va a capo solo con i caratteri molto ingranditi */
@@ -388,21 +539,59 @@ html {
 }
 
 .nutrienti dt {
-  font-size: 0.75rem;
+  font-size: 0.85rem;
+  line-height: 1.25;
   color: var(--testo-tenue);
+}
+
+.testata .nutrienti dt {
+  color: var(--testata-tenue);
 }
 
 .nutrienti dd {
   margin: 0;
+  font-size: 1.1rem;
+  line-height: 1.25;
   font-weight: 600;
 }
 
-.pasti {
-  padding-block: 0;
+/* I pasti sono fasce piene, ognuna sovrapposta alla precedente */
+.pasto {
+  --fuoco: currentColor;
+  position: relative;
+  margin-top: calc(-1 * var(--raggio-foglio));
+  padding: 0.2rem 1rem calc(0.4rem + var(--raggio-foglio));
+  border-radius: var(--raggio-foglio) var(--raggio-foglio) 0 0;
+  background: var(--fascia);
+  color: var(--fascia-testo);
 }
 
-.pasto + .pasto {
-  border-top: 1px solid var(--bordo);
+.pasto.vuoto {
+  padding-bottom: calc(0.2rem + var(--raggio-foglio));
+}
+
+.fascia-1 {
+  --fascia: var(--fascia-1);
+  --fascia-testo: var(--fascia-1-testo);
+  --fascia-tenue: var(--fascia-1-tenue);
+}
+
+.fascia-2 {
+  --fascia: var(--fascia-2);
+  --fascia-testo: var(--fascia-2-testo);
+  --fascia-tenue: var(--fascia-2-tenue);
+}
+
+.fascia-3 {
+  --fascia: var(--fascia-3);
+  --fascia-testo: var(--fascia-3-testo);
+  --fascia-tenue: var(--fascia-3-tenue);
+}
+
+.fascia-4 {
+  --fascia: var(--fascia-4);
+  --fascia-testo: var(--fascia-4-testo);
+  --fascia-tenue: var(--fascia-4-tenue);
 }
 
 .pasto-testata {
@@ -418,7 +607,8 @@ html {
 }
 
 .pasto-kcal {
-  font-weight: 600;
+  font-size: 1.15rem;
+  font-weight: 700;
 }
 
 .pasto-azione {
@@ -431,7 +621,7 @@ html {
   border: 0;
   border-radius: 50%;
   background: none;
-  color: var(--verde);
+  color: inherit;
   cursor: pointer;
 }
 
@@ -452,8 +642,7 @@ html {
 .pasto-azione.aggiungi svg {
   width: 1.6rem;
   height: 1.6rem;
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--verde) 14%, transparent);
+  stroke-width: 2.5;
 }
 
 /* In un pasto vuoto si può toccare tutta la riga */
@@ -464,7 +653,7 @@ html {
 }
 
 .pasto .elenco {
-  margin: 0 0 0.35rem;
+  margin: 0;
 }
 
 .pasto .elenco li + li {
@@ -475,11 +664,12 @@ html {
 .peso-giorno .riga {
   grid-template-areas: 'nome kcal';
   min-height: 2.75rem;
-  padding: 0.3rem 0;
-  line-height: 1.3;
+  padding: 0.25rem 0;
+  line-height: 1.25;
 }
 
 .pasto .riga-dettaglio {
+  color: var(--fascia-tenue);
   white-space: nowrap;
 }
 
@@ -508,7 +698,7 @@ html {
   gap: 0 0.75rem;
   width: 100%;
   min-height: 3rem;
-  padding: 0.5rem 0.25rem;
+  padding: 0.5rem 0;
   border: 0;
   background: none;
   text-align: left;
@@ -518,12 +708,12 @@ html {
 /* Solo con il mouse: sul touch l'evidenziazione resterebbe dopo il tocco */
 @media (hover: hover) {
   .riga:hover {
-    background: color-mix(in srgb, var(--verde) 6%, transparent);
+    background: color-mix(in srgb, currentColor 6%, transparent);
   }
 }
 
 .riga:active {
-  background: color-mix(in srgb, var(--verde) 14%, transparent);
+  background: color-mix(in srgb, currentColor 14%, transparent);
 }
 
 .riga-nome {
@@ -546,21 +736,14 @@ html {
   color: var(--arancio);
 }
 
-.alimenti > .pulsante {
+.alimenti .foglio > .pulsante {
+  align-self: flex-start;
   margin-bottom: 0.5rem;
 }
 
 .mostra-altri {
   width: 100%;
   margin-top: 0.75rem;
-}
-
-.alimenti .elenco,
-.storico .elenco {
-  background: var(--superficie);
-  border: 1px solid var(--bordo);
-  border-radius: var(--raggio);
-  padding: 0 0.75rem;
 }
 
 /* Moduli */
@@ -589,7 +772,7 @@ html {
   min-height: 2.75rem;
   padding: 0.5rem 0.75rem;
   border: 1px solid var(--bordo-campo);
-  border-radius: 8px;
+  border-radius: var(--raggio);
   background: var(--superficie);
   font-size: 1rem;
 }
@@ -617,7 +800,7 @@ html {
 fieldset {
   min-width: 0;
   border: 1px solid var(--bordo);
-  border-radius: 8px;
+  border-radius: var(--raggio);
   padding: 0.75rem;
   margin: 0;
 }
@@ -643,7 +826,7 @@ legend {
   position: sticky;
   bottom: -1rem;
   padding: 0.6rem 0;
-  background: var(--superficie);
+  background: var(--piano);
 }
 
 .scelto {
@@ -651,8 +834,8 @@ legend {
 }
 
 .anteprima {
-  background: var(--sfondo);
-  border-radius: 8px;
+  background: var(--rilievo);
+  border-radius: var(--raggio);
   padding: 0.75rem;
 }
 
@@ -667,11 +850,6 @@ legend {
   margin: 0.5rem 0 0;
 }
 
-.informazioni,
-.backup {
-  margin-top: 2rem;
-}
-
 .backup h2 {
   margin-bottom: 0.5rem;
 }
@@ -681,18 +859,6 @@ legend {
   flex-direction: column;
   gap: 0.5rem;
   margin-top: 0.75rem;
-}
-
-.conferma-importazione {
-  margin-top: 1rem;
-  padding: 1rem;
-  border: 1px solid var(--rosso);
-  border-radius: var(--raggio);
-  background: var(--superficie);
-}
-
-.conferma-importazione p {
-  margin: 0 0 0.75rem;
 }
 
 .informazioni h2 {
@@ -709,9 +875,10 @@ legend {
   margin: 0 auto;
   padding: 0;
   border: 0;
-  background: var(--superficie);
+  /* la testata è una linguetta colorata, il corpo un foglio che la copre */
+  background: var(--fascia, var(--fascia-2));
   color: var(--testo);
-  border-radius: var(--raggio) var(--raggio) 0 0;
+  border-radius: var(--raggio-foglio) var(--raggio-foglio) 0 0;
   overflow: hidden;
   overscroll-behavior: contain;
 }
@@ -722,7 +889,7 @@ legend {
 }
 
 .dialogo::backdrop {
-  background: rgb(0 0 0 / 0.45);
+  background: var(--velo);
   overflow: hidden;
   overscroll-behavior: contain;
 }
@@ -731,7 +898,7 @@ legend {
   .dialogo {
     inset: 0;
     margin: auto;
-    border-radius: var(--raggio);
+    border-radius: var(--raggio-foglio);
   }
 }
 
@@ -739,13 +906,13 @@ legend {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.75rem 1rem;
-  border-bottom: 1px solid var(--bordo);
+  padding: 0.25rem 0.4rem 0.25rem 1rem;
+  color: var(--fascia-2-testo);
+  --fuoco: currentColor;
 }
 
 .dialogo-testata h1 {
-  font-size: 1.05rem;
-  margin: 0;
+  font-size: 1.15rem;
 }
 
 .dialogo-chiudi {
@@ -760,6 +927,8 @@ legend {
 
 .dialogo-corpo {
   padding: 1rem;
+  border-radius: var(--raggio-foglio) var(--raggio-foglio) 0 0;
+  background: var(--superficie);
   overflow-y: auto;
   overscroll-behavior: contain;
 }
@@ -777,6 +946,7 @@ legend {
   line-height: 1.3;
   padding: 0.6rem 1rem calc(0.6rem + env(safe-area-inset-bottom));
   border-top: 1px solid var(--bordo);
+  background: var(--superficie);
 }
 
 .dialogo-piede button {
@@ -810,6 +980,40 @@ legend {
 .dialogo-corpo > .pulsante-pericolo {
   width: 100%;
   margin-top: 0.5rem;
+}
+
+/* Conferma di un'eliminazione: la linguetta ha il colore del pasto */
+.conferma-linguetta {
+  margin: 0;
+  padding: 0.6rem 1.25rem;
+  color: var(--fascia-testo);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.conferma-azione .dialogo-corpo {
+  padding: 1.35rem 1.25rem calc(1.25rem + env(safe-area-inset-bottom));
+}
+
+.conferma-testo {
+  margin: 0.5rem 0 1.25rem;
+  font-size: 1.1rem;
+}
+
+.conferma-testo p {
+  margin: 0 0 0.5rem;
+}
+
+.conferma-azione .azioni > * {
+  min-height: 3.25rem;
+  font-size: 1.1rem;
+}
+
+@media (min-width: 40rem) {
+  .conferma-azione {
+    max-width: 26rem;
+    height: fit-content;
+  }
 }
 
 /* Unità */
@@ -872,11 +1076,6 @@ legend {
   margin: 0.25rem 0 0;
 }
 
-.pasti-preferiti,
-.ricette {
-  margin-top: 2rem;
-}
-
 .pasti-preferiti h2,
 .ricette h2 {
   margin-bottom: 0.5rem;
@@ -886,23 +1085,7 @@ legend {
   margin-top: 0.75rem;
 }
 
-.pasti-preferiti .elenco,
-.ricette .elenco {
-  background: var(--superficie);
-  border: 1px solid var(--bordo);
-  border-radius: var(--raggio);
-  padding: 0 0.75rem;
-}
-
 /* Andamento */
-.andamento {
-  background: var(--superficie);
-  border: 1px solid var(--bordo);
-  border-radius: var(--raggio);
-  box-shadow: var(--ombra);
-  padding: 1rem;
-  margin-bottom: 1.5rem;
-}
 
 .andamento .giorno {
   margin: 0.75rem 0 0.5rem;
@@ -916,7 +1099,7 @@ legend {
 .segmenti {
   display: flex;
   border: 1px solid var(--bordo-campo);
-  border-radius: 999px;
+  border-radius: var(--raggio);
   padding: 2px;
 }
 
@@ -924,7 +1107,7 @@ legend {
   flex: 1;
   min-height: 2.75rem;
   border: 0;
-  border-radius: 999px;
+  border-radius: calc(var(--raggio) - 3px);
   background: none;
   color: var(--testo-tenue);
   font-weight: 600;
@@ -933,13 +1116,7 @@ legend {
 
 .segmenti button[aria-pressed='true'] {
   background: var(--verde);
-  color: #fff;
-}
-
-@media (prefers-color-scheme: dark) {
-  .segmenti button[aria-pressed='true'] {
-    color: #0d1a0d;
-  }
+  color: var(--su-verde);
 }
 
 .grafico {
@@ -975,7 +1152,7 @@ legend {
 }
 
 .grafico-barra.in-corso {
-  fill: color-mix(in srgb, var(--grafico-entro) 30%, var(--superficie));
+  fill: color-mix(in srgb, var(--grafico-entro) 30%, var(--piano));
   stroke: var(--grafico-linea);
   stroke-width: 1.5;
 }
@@ -1004,7 +1181,7 @@ legend {
   font-size: 11px;
   font-weight: 600;
   paint-order: stroke;
-  stroke: var(--superficie);
+  stroke: var(--piano);
   stroke-width: 3px;
 }
 
@@ -1037,7 +1214,7 @@ legend {
 .grafico-peso-cerchio {
   pointer-events: none;
   fill: var(--grafico-linea);
-  stroke: var(--superficie);
+  stroke: var(--piano);
   stroke-width: 2;
 }
 
@@ -1056,17 +1233,26 @@ legend {
   r: 6px;
 }
 
+/* Ultima riga del diario: il foglio bianco che chiude le fasce dei pasti */
 .peso-giorno {
-  background: var(--superficie);
-  border: 1px solid var(--bordo);
-  border-radius: var(--raggio);
-  box-shadow: var(--ombra);
-  padding: 0 1rem;
-  margin-top: 0.75rem;
+  padding-block: 0.2rem;
 }
 
-.andamento-peso {
-  margin-top: 1rem;
+.peso-giorno .riga {
+  min-height: 3.1rem;
+}
+
+.peso-giorno .riga-nome {
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.peso-giorno .riga-kcal {
+  color: var(--verde);
+}
+
+.andamento-peso .segmenti {
+  margin-top: 0.75rem;
 }
 
 .grafico-legenda {
@@ -1095,7 +1281,7 @@ legend {
 }
 
 .chiave.in-corso {
-  background: color-mix(in srgb, var(--grafico-entro) 30%, var(--superficie));
+  background: color-mix(in srgb, var(--grafico-entro) 30%, var(--piano));
   border: 1.5px solid var(--grafico-linea);
 }
 
@@ -1115,8 +1301,8 @@ legend {
 .statistica {
   display: flex;
   flex-direction: column;
-  background: var(--sfondo);
-  border-radius: 8px;
+  background: var(--rilievo);
+  border-radius: var(--raggio);
   padding: 0.5rem 0.75rem;
 }
 
@@ -1167,7 +1353,7 @@ legend {
 
 /* Caratteri molto ingranditi (l'unità `em` li segue): una sola colonna, senza scorrimento orizzontale */
 @media (max-width: 17em) {
-  .contenuto {
+  :is(.testata, .foglio, .pasto) {
     padding-inline: 0.5rem;
   }
 
@@ -1181,7 +1367,8 @@ legend {
 
   .pulsante,
   .pulsante-secondario,
-  .pulsante-pericolo {
+  .pulsante-pericolo,
+  .pulsante-elimina {
     max-width: 100%;
     padding-inline: 0.5rem;
   }
@@ -1197,10 +1384,6 @@ legend {
 
   .giorno-data svg {
     display: none;
-  }
-
-  .andamento {
-    padding-inline: 0.5rem;
   }
 
   .segmenti {
@@ -1231,7 +1414,7 @@ legend {
   }
 
   .pasto-azione.aggiungi {
-    margin-left: auto;
+    margin: 0 -0.35rem 0 auto;
   }
 
   /* Coprirebbero i campi */
