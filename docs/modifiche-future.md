@@ -13,12 +13,13 @@ Elenco delle modifiche da fare, in ordine di priorità. Quando una è online si 
 
 ## In corso
 
-- Identità visiva: verde, carattere Gabarito e icona con la bilancia; pasti a fasce, barra divisa per pasto, conferme di eliminazione nello stile dell'app. Pronta, da mettere online.
+Niente al momento.
 
 ## Fatte
 
 | Modifica | Online dal |
 | --- | --- |
+| Identità visiva: verde, carattere Gabarito, icona con la bilancia, pasti a fasce, barra divisa per pasto, conferme di eliminazione nello stile dell'app | 29/12/2026 |
 | Accessibilità e testi: bordi più visibili, pulsanti più facili da toccare, caratteri ingranditi, spiegazioni più brevi | 29/12/2026 |
 | Storico e statistiche: la giornata in corso non conta nelle medie, elenco dei giorni più corto | 29/12/2026 |
 | Diario più compatto: kcal che restano in primo piano, macronutrienti su una riga, pasti in un'unica scheda | 29/12/2026 |
