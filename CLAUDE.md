@@ -37,7 +37,7 @@ src/
   db/             # accesso a IndexedDB (schema, migrazioni, lettura/scrittura)
   data/           # tabella statica degli alimenti di base (sola lettura, inclusa nel bundle)
 scripts/          # script Node (es. importazione dati CREA), con test *.test.ts
-docs/             # documentazione (es. verifica dei dati CREA) e immagini del README (docs/immagini/)
+docs/             # documentazione (es. verifica dei dati CREA, modifiche future) e immagini del README (docs/immagini/)
 public/           # asset statici (icone)
 ```
 
@@ -79,6 +79,7 @@ Dettagli in `docs/sicurezza.md`. Regole da rispettare:
 
 ## Convenzioni
 
+- **Modifiche future** in `docs/modifiche-future.md`: aggiornare il foglio quando si aggiunge, si inizia o si completa una modifica (quelle online passano in "Fatte" con la data).
 - **Logica di calcolo in `src/lib/`** come **funzioni pure** (niente DOM, niente IndexedDB, niente stato globale, niente `Date.now()` implicito: le date si passano come parametro). Ogni funzione in `src/lib/` è **sempre coperta da test** in un file `*.test.ts` accanto (es. `arrotonda.ts` → `arrotonda.test.ts`). Nessuna nuova funzione di calcolo senza test.
 - **Componenti UI in `src/components/`**, uno per file, con nome in PascalCase ed export nominale. I componenti non contengono logica di calcolo: la importano da `src/lib/`.
 - **Persistenza** solo tramite i moduli in `src/db/` (`alimenti.ts`, `diario.ts`, `impostazioni.ts`, `unita.ts`, `pastiPreferiti.ts`, `peso.ts`, `backup.ts`); i componenti non usano direttamente le API di IndexedDB. I moduli validano i dati con le funzioni di `src/lib/validazione.ts` e lanciano `DatiNonValidiError` / `AlimentoDuplicatoError` (`src/db/errori.ts`) con messaggi in italiano da mostrare all'utente. Ogni modifica allo schema incrementa `DB_VERSION` e aggiunge una migrazione in `upgrade` (`if (oldVersion < N)`), con un test di migrazione. I test di `src/db/` usano `fake-indexeddb` tramite `databaseVuoto()` in `src/db/test-utils.ts`.
