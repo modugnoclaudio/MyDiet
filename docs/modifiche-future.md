@@ -18,14 +18,13 @@ Elenco delle modifiche da fare, in ordine di priorità. Quando una è online si 
 
 ## In corso
 
-| Modifica | Cosa fa |
-| --- | --- |
-| Ricerca degli alimenti | Trova singolari, plurali e sinonimi ("mela" → "Mele", "branzino" → "Spigola") e mette prima gli alimenti di uso comune |
+Niente al momento.
 
 ## Fatte
 
 | Modifica | Online dal |
 | --- | --- |
+| Ricerca degli alimenti: singolari, plurali, sinonimi e alimenti comuni per primi | 29/12/2026 |
 | Peso corporeo | 23/11/2026 |
 | Ricette | 23/11/2026 |
 
