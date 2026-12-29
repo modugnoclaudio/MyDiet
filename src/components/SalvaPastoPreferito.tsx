@@ -40,7 +40,7 @@ export function SalvaPastoPreferito({ pasto, voci, onChiudi, onSalvato }: Props)
           <input type="text" autoComplete="off" autofocus value={nome} onInput={(e) => setNome(e.currentTarget.value)} />
         </label>
         <ContenutoPasto voci={voci} />
-        <p class="nota">Lo ritroverai in cima quando aggiungi un alimento: un tocco e le voci vengono inserite tutte.</p>
+        <p class="nota">Lo trovi in cima quando aggiungi un alimento.</p>
         <Errori errori={errori} />
         <div class="azioni">
           <button type="button" class="pulsante-secondario" onClick={onChiudi}>

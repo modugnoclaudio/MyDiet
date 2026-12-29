@@ -50,7 +50,7 @@ export function AlimentiPersonali() {
     <div class="alimenti">
       <h1>I tuoi alimenti</h1>
       <p class="nota">
-        Alimenti inseriti da te con i valori per 100 g dell’etichetta. Nome e marca insieme li distinguono.
+        Valori per 100 g, copiati dall’etichetta.
       </p>
       <button type="button" class="pulsante" onClick={() => setInModifica(null)}>
         + Nuovo alimento
@@ -85,7 +85,7 @@ export function AlimentiPersonali() {
       <section class="ricette">
         <h2>Le tue ricette</h2>
         <p class="nota">
-          Piatti fatti in casa: indichi gli ingredienti e l’app calcola i valori per 100 g e per porzione.
+          Indica gli ingredienti: l’app calcola le calorie.
         </p>
         <button type="button" class="pulsante" onClick={() => setRicettaInModifica(null)}>
           + Nuova ricetta
@@ -124,7 +124,7 @@ export function AlimentiPersonali() {
           />
           {ricettaInModifica && (
             <>
-              <p class="nota">Le modifiche valgono per i prossimi inserimenti: le voci già nel diario non cambiano.</p>
+              <p class="nota">Le voci già nel diario non cambiano.</p>
               <button type="button" class="pulsante-pericolo" onClick={() => void elimina(ricettaInModifica)}>
                 Elimina ricetta
               </button>
@@ -145,7 +145,7 @@ export function AlimentiPersonali() {
           />
           {inModifica && (
             <>
-              <p class="nota">Le modifiche valgono per i prossimi inserimenti: le voci già nel diario non cambiano.</p>
+              <p class="nota">Le voci già nel diario non cambiano.</p>
               <button type="button" class="pulsante-pericolo" onClick={() => void elimina(inModifica)}>
                 Elimina alimento
               </button>

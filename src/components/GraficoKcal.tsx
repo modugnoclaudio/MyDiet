@@ -62,11 +62,11 @@ export function GraficoKcal({ giorni, obiettivoKcal, tipo, selezionato, onSelezi
 
   return (
     <div class="grafico" ref={contenitore}>
-      <svg width={larghezza} height={ALTEZZA} role="img" aria-label={descrizione}>
+      <svg width={larghezza} height={ALTEZZA} role="group" aria-label={descrizione}>
         {tacche.map((t) => (
           <g key={t}>
             <line class="grafico-griglia" x1={MARGINE.sinistra} x2={larghezza - MARGINE.destra} y1={y(t)} y2={y(t)} />
-            <text class="grafico-asse" x={MARGINE.sinistra - 6} y={y(t)} text-anchor="end" dominant-baseline="middle">
+            <text class="grafico-asse" aria-hidden="true" x={MARGINE.sinistra - 6} y={y(t)} text-anchor="end" dominant-baseline="middle">
               {formattaNumero(t)}
             </text>
           </g>
@@ -107,7 +107,7 @@ export function GraficoKcal({ giorni, obiettivoKcal, tipo, selezionato, onSelezi
                 />
               )}
               {mostraEtichetta && (
-                <text class="grafico-asse" x={centro} y={ALTEZZA - MARGINE.sotto + 14} text-anchor="middle">
+                <text class="grafico-asse" aria-hidden="true" x={centro} y={ALTEZZA - MARGINE.sotto + 14} text-anchor="middle">
                   {primaRiga}
                   {secondaRiga && (
                     <tspan x={centro} dy="12">

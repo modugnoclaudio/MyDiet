@@ -16,6 +16,7 @@ import { leggiUnitaPersonali, salvaUnitaPersonali } from '../db/unita';
 import { CampoQuantita } from './CampoQuantita';
 import { Dialogo, PassoDialogo } from './Dialogo';
 import { Errori } from './Errori';
+import { EsitoRicerca } from './EsitoRicerca';
 import { GestioneUnita } from './GestioneUnita';
 import { ModuloAlimento } from './ModuloAlimento';
 import { Nutrienti } from './Nutrienti';
@@ -30,6 +31,8 @@ interface Props {
   /** le voci del giorno sono cambiate (inserimento o annullamento); la finestra resta aperta */
   onCambiate: () => void;
 }
+
+const MASSIMO_RISULTATI = 40;
 
 /** Ricerca e inserimento nel diario di uno o più alimenti di seguito, con la possibilità di annullare l'ultimo. */
 export function AggiungiVoce({ data, pasto: pastoIniziale, voci, onChiudi, onCambiate }: Props) {
@@ -103,7 +106,7 @@ export function AggiungiVoce({ data, pasto: pastoIniziale, voci, onChiudi, onCam
   }
 
   const risultati = useMemo(
-    () => (ricerca.trim() ? cercaAlimenti<Alimento>([...personali, ...ALIMENTI_BASE], ricerca, 40) : personali),
+    () => (ricerca.trim() ? cercaAlimenti<Alimento>([...personali, ...ALIMENTI_BASE], ricerca, MASSIMO_RISULTATI) : personali),
     [ricerca, personali],
   );
 
@@ -222,8 +225,8 @@ export function AggiungiVoce({ data, pasto: pastoIniziale, voci, onChiudi, onCam
               onCambia={cambiaUnitaPersonali}
               descrizione={
                 selezionato.origine === 'base' && selezionato.porzione !== undefined
-                  ? `Nel menu Unità trovi la porzione standard CREA (${formattaNumero(selezionato.porzione, 1)} g), un valore medio di riferimento. Qui puoi aggiungere le tue unità, per esempio il peso di un pezzo che hai pesato.`
-                  : 'Le tue unità per questo alimento, per esempio vasetto = 125 g.'
+                  ? `Porzione CREA: ${formattaNumero(selezionato.porzione, 1)} g, valore medio di riferimento.`
+                  : 'Le tue unità, per esempio: vasetto = 125 g.'
               }
             />
           </form>
@@ -271,7 +274,7 @@ export function AggiungiVoce({ data, pasto: pastoIniziale, voci, onChiudi, onCam
         <Errori errori={errori} />
         {!ricerca.trim() && pastiPreferiti.length > 0 && (
           <>
-            <h3 class="sottotitolo">Pasti preferiti</h3>
+            <h2 class="sottotitolo">Pasti preferiti</h2>
             <ul class="elenco">
               {pastiPreferiti.map((preferito) => (
                 <li key={preferito.id}>
@@ -298,7 +301,7 @@ export function AggiungiVoce({ data, pasto: pastoIniziale, voci, onChiudi, onCam
         )}
         {!ricerca.trim() && frequenti.length > 0 && (
           <>
-            <h3 class="sottotitolo">Usati spesso · tocca per aggiungere</h3>
+            <h2 class="sottotitolo">Usati spesso · tocca per aggiungere</h2>
             <ul class="elenco">
               {frequenti.map(({ alimento, ultima }) => (
                 <li key={alimento.id} class="riga-con-azione">
@@ -332,8 +335,8 @@ export function AggiungiVoce({ data, pasto: pastoIniziale, voci, onChiudi, onCam
             </ul>
           </>
         )}
-        {!ricerca.trim() && personali.length > 0 && <h3 class="sottotitolo">I tuoi alimenti</h3>}
-        {ricerca.trim() && risultati.length === 0 && <p class="nota">Nessun alimento trovato.</p>}
+        {!ricerca.trim() && personali.length > 0 && <h2 class="sottotitolo">I tuoi alimenti</h2>}
+        <EsitoRicerca ricerca={ricerca} trovati={risultati.length} massimo={MASSIMO_RISULTATI} />
         <ul class="elenco risultati">
           {risultati.map((alimento) => (
             <li key={alimento.id}>

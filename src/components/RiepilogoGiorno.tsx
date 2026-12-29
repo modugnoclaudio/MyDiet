@@ -22,6 +22,7 @@ export function RiepilogoGiorno({ totale, obiettivoKcal, passato }: Props) {
       {avanzamento && obiettivoKcal !== null ? (
         <>
           <p class="kcal-in-evidenza">
+            {avanzamento.superato && <span aria-hidden="true">▲ </span>}
             {avanzamento.superato ? 'Superato di' : passato ? 'Restavano' : 'Restano'}{' '}
             <strong>{formattaNumero(avanzamento.superato ? avanzamento.eccedenza : avanzamento.rimanenti)}</strong> kcal
           </p>

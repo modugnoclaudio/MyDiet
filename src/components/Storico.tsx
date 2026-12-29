@@ -83,6 +83,7 @@ export function Storico({ oggi, onApriGiorno }: Props) {
                     <span class="riga-nome">{etichettaGiorno(data, oggi, ieri)}</span>
                     {(oltre !== null || data === oggi) && (
                       <span class={`riga-dettaglio${oltre ? ' fuori-obiettivo' : ''}`}>
+                        {oltre && <span aria-hidden="true">▲ </span>}
                         {oltre ? 'Oltre l’obiettivo' : oltre === false ? 'Entro l’obiettivo' : 'In corso'}
                       </span>
                     )}

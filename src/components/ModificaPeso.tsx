@@ -61,7 +61,7 @@ export function ModificaPeso({ data, kg, onChiudi, onCambiato }: Props) {
             onInput={(e) => setTesto(e.currentTarget.value)}
           />
         </label>
-        <p class="nota">Per confronti affidabili pesati sempre nelle stesse condizioni, per esempio al mattino a digiuno.</p>
+        <p class="nota">Pesati sempre nelle stesse condizioni, per esempio al mattino a digiuno.</p>
         <Errori errori={errori} />
         <div class="azioni">
           <button type="button" class="pulsante-secondario" onClick={onChiudi}>
